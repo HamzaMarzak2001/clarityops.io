@@ -54,9 +54,15 @@ export function Machine() {
           /* Straight at the big gear, then in through its centre. */
           { y: thT, pos: [0, 0, 11], look: [0, 0, -12], dim: 1, rest: 0.14, fog: 50 },
           { y: thT + S * 0.14, pos: [0.6, -0.4, -6], look: [wide ? -2 : 0, 0, -24], dim: 0.8, rest: 0.1 },
-          /* Inside the tangle, which straightens out as the section closes. */
-          { y: thT + S * 0.7, pos: [-1.4, 1.1, -14], look: [wide ? -2 : 0, 0, -30], dim: 0.8, rest: 0.1 },
-          { y: thT + S, pos: [0, 0, -23], look: [0, 0, -40], dim: 0.9, rest: 0.14 },
+          /* Inside the bottleneck: every lane closes in on the one junction ahead. On wide screens it sits to the right, the lines to the left;
+             on phones it sits under them. The machine is quieter while there are words to read. */
+          { y: thT + S * 0.26, pos: [0, 0.2, -9], look: [wide ? -3.5 : 0, wide ? 0.2 : 1.9, -21], dim: 0.9, rest: 0.3, veil: 0.75 },
+          { y: thT + S * 0.5, pos: [0, 0.2, -12], look: [wide ? -2.7 : 0, wide ? 0.2 : 1.5, -21], dim: 1, rest: 0.4, veil: 0.75 },
+          /* The peak, alone on screen. */
+          { y: thT + S * 0.63, pos: [0, 0, -14], look: [0, 0, -21], dim: 1.1, rest: 0.7 },
+          /* The twist: the camera pulls back as the lanes straighten and the work streams through, then goes on along them. */
+          { y: thT + S * 0.82, pos: [0, -0.2, -7.5], look: [wide ? -4.6 : 0, wide ? -0.2 : 2.6, -24], dim: 1.05, rest: 0.55, veil: 0.8 },
+          { y: thT + S, pos: [0, -0.2, -11], look: [wide ? -5 : 0, wide ? -0.2 : 2.8, -30], dim: 1, rest: 0.5, veil: 0.8 },
           /* Out of the tangle, into the gear room. */
           { y: w - vh * 0.1, pos: [0.5, -0.5, -30], look: [0, 0, -41], dim: 1, rest: 0.26, fog: 34 },
           { y: w + vh * 0.5, pos: [-0.8, 0.8, -36], look: [0.4, 0, -44], dim: 1, rest: 0.2, fog: 34 },
@@ -143,7 +149,7 @@ export function Machine() {
       const P: V3 = new Vector3(), L: V3 = new Vector3();
       /* The founder's portrait: the machine's rings come up behind it. */
       const portrait = document.querySelector(".st-portrait") as HTMLElement | null;
-      let lastY = scrollY, move = 0, intro = frozen !== null ? 1 : 0;
+      let ft = 0, lastY = scrollY, move = 0, intro = frozen !== null ? 1 : 0;
       const step = (t: number, y: number, dt = 1 / 60) => {
         /* Gone before Approach comes into view. */
         /* After What we do, the world leaves the black sections and stays only on paper. */
@@ -183,12 +189,15 @@ export function Machine() {
         const wwdIn = sstep(wwd.y - innerHeight * 1.1, wwd.y - innerHeight * 0.2, y) * (1 - sstep(wwd.y + wwd.S + innerHeight * 0.1, wwd.y + wwd.S + innerHeight * 1.0, y));
         /* Interior rooms appear as the camera nears the intake. */
         const inT = sstep(th.y - innerHeight * 0.3, th.y + th.S * 0.1, y);
+        /* The bottleneck: the work piles up through the problem lines, then the lanes open and it runs fast. */
+        const pr = (y - th.y) / th.S, jam = sstep(0.14, 0.56, pr), open = sstep(0.66, 0.82, pr);
+        ft = (ft + dt * (0.05 - 0.038 * jam * (1 - open) + 0.06 * open)) % 1;
         m.draw({
           clipZ: -8 + inT * -200, navFade: 1 - inT, edge: [0.46 + (0.12 - 0.46) * inT, 0.56 + (0.72 - 0.56) * inT],
           shift: [(cx - innerWidth / 2) * pw + (1 - inT) * (wide ? innerWidth * 0.315 : 0) + wwdIn * (wide ? innerWidth * 0.2 : 0), (cy - innerHeight / 2) * pw + (1 - inT) * (wide ? innerHeight * 0.155 : innerHeight * 0.36) + wwdIn * (wide ? 0 : -innerHeight * 0.2)], 
           chain: { y: scrollY, turn: y, move, t },
           t, pos: P, look: L, roll: Math.sin(u * 14) * 0.06 * (1 - pw),
-          tidy: sstep(0.72, 0.95, (y - th.y) / th.S),
+          tidy: open, jam, ft, top: wide ? 0 : ((a.veil ?? 0) + ((b.veil ?? 0) - (a.veil ?? 0)) * e) * sstep(0.12, 0.22, pr) * (1 - sstep(1, 1.15, pr)),
           stack: { d, dt },
           dim: (restNow + (moveNow - restNow) * move) * sstep(0, 0.4, intro), veil: wide ? (a.veil ?? 0) + ((b.veil ?? 0) - (a.veil ?? 0)) * e : 0, fogFar: (a.fog ?? 30) + ((b.fog ?? 30) - (a.fog ?? 30)) * e,
           speed: Math.max(Math.min(0.9, v * 0.16), 0.6 * (1 - sstep(0, 0.5, intro))), bandTop: r.top, bandBottom, outside: 1 - gone,

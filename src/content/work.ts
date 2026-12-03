@@ -6,6 +6,10 @@ export type Tool = { name: string; job: string; icon?: string; mark?: string };
 export type Zone = { label: string; title: string; text: string; tools: Tool[]; island: { title: string; text: string; icon?: string; mark?: string } };
 export type Row = { name: string; icon?: string; mark?: string; /* the one step a person still does */ person?: boolean };
 export type Outcome = { from: string; to: string; label: string };
+/* A screenshot of the live system, taken from a private demo copy filled with made-up records (no client data).
+   src is the base path: <src>-1000.webp and <src>-1700.webp. Shown like Hamza's thumbnail: a tilted browser window with
+   floating labels. chips and pill pick zones whose island message becomes the label. */
+export type Shot = { src: string; w: number; h: number; alt: string; caption: string; chips: [number, number]; pill: number };
 
 export type Case = {
   slug: string;
@@ -21,11 +25,13 @@ export type Case = {
   unit: string;
   rows: Row[];
   outcomes: Outcome[];
+  shot?: Shot;
 };
 
 export const cases: Case[] = [
   {
     slug: "bourbon-holdings",
+    shot: { src: "/work/shots/bourbon-holdings", w: 1700, h: 1014, chips: [0, 1], pill: 2, alt: "The deal desk in Notion: 49 active deals in a chart and every deal by status, type and source.", caption: "Every deal, from first lead to contract, in one Notion desk. Shown with sample data." },
     name: "Bourbon Holdings",
     kicker: "Real estate investment · Los Angeles",
     headline: "A deal desk that opens, files and follows up on itself.",
@@ -60,6 +66,7 @@ export const cases: Case[] = [
   },
   {
     slug: "lighting-sales",
+    shot: { src: "/work/shots/lighting-sales", w: 1700, h: 1240, chips: [0, 1], pill: 3, alt: "The sales desk in Notion: open pipeline, new leads, won deals and overdue tasks.", caption: "Every lead, deal and follow-up for the sales team, in one Notion workspace. Shown with sample data." },
     name: "Lighting supplier",
     kicker: "Sales · Netherlands",
     headline: "Leads that file themselves, and quotes that go out in seconds.",
@@ -92,6 +99,7 @@ export const cases: Case[] = [
   },
   {
     slug: "mae-media",
+    shot: { src: "/work/shots/mae-media", w: 1700, h: 930, chips: [0, 1], pill: 3, alt: "The agency HQ in Notion: project, invoice and ad spend charts.", caption: "Projects, invoices and ad spend for every client, on one page. Shown with sample data." },
     name: "MAE Media",
     kicker: "Media agency · Operations and finance",
     headline: "Delivery, pipeline and cash, finally reading from the same numbers.",
@@ -125,9 +133,10 @@ export const cases: Case[] = [
   },
   {
     slug: "inspection-reports",
+    shot: { src: "/work/shots/inspection-reports", w: 1660, h: 1340, chips: [1, 2], pill: 3, alt: "The inspection system in Notion: active clients, inspections this month and every inspection by stage.", caption: "Every client, inspection and report in one workspace. Shown with sample data." },
     name: "Inspection reports",
     kicker: "Building inspection · Saudi Arabia",
-    headline: "Inspection reports that write themselves, in Arabic, in one click.",
+    headline: "Inspection reports that write themselves in one click.",
     hub: ["Inspection system", "one page per inspection"],
     before: {
       title: "Hours of formatting for every report.",

@@ -4,13 +4,17 @@ import { type Case, cases } from "@/content/work";
 import { io, motionOn, seg } from "@/lib/ease";
 import { lenisRef } from "@/lib/lenis";
 import { Laptop } from "./Laptop";
+import { ShotCard } from "./ShotCard";
 import { IslandMessages, SystemMap, layout } from "./SystemMap";
 
 /* Selected work. The section pins, and each project plays on a laptop: the team doing it all by hand, the system wired in part by part,
    the whole system, then the steps it took off the team. Then the project slides off to the left and the next comes in from the right.
    Lengths are in screens of scroll. Every change is spread over a long stretch of scroll, and the stage follows the scroll with
    a little easing, so it moves at the same calm pace as the rest of the page. */
-const FULL = 2, MOVE = 0.6, LAG = 0.14;
+const FULL = 2.3, MOVE = 0.6, LAG = 0.14;
+/* Cases with a screenshot open on the live system first. That takes the first PRE of the case; everything after it keeps
+   its timing, squeezed into the rest. */
+const PRE = 0.13;
 const FIX: [number, number] = [0.07, 0.19];
 /* The camera arrives at each part, holds, then moves on. */
 const ARRIVE = [0.24, 0.35, 0.46, 0.57], HOLD = 0.05, BACK = 0.7;
@@ -31,8 +35,10 @@ function CaseSlide({ c, i }: { c: Case; i: number }) {
       </div>
       <div className="wk-device">
         <Laptop app={c.hub[0]} island={<IslandMessages c={c} />}><SystemMap c={c} /></Laptop>
+        {c.shot && <ShotCard c={c} className="wk-shot" />}
       </div>
       <div className="wk-beats">
+        {c.shot && <div className="wk-beat wk-beat-shot"><p className="label wk-k">The live system</p><p className="wk-t">{c.hub[0]}</p><p className="wk-line">{c.shot.caption}</p></div>}
         <div className="wk-beat"><p className="label wk-k">Before</p><p className="wk-t">{c.before.title}</p><p className="wk-line">{c.before.text}</p></div>
         <ol className="wk-steps" aria-label="How it works">
           {c.zones.map((z, k) => (
@@ -67,6 +73,9 @@ function drawer(el: HTMLElement, c: Case) {
   const nodes = q(".sm-node"), frames = q(".sm-frame");
   const rows = q(".sm-row"), num = el.querySelector<HTMLElement>(".sm-n")!;
   const zones = layout(c);
+  const shot = el.querySelector<HTMLElement>(".wk-shot"), lap = el.querySelector<HTMLElement>(".wk-device .lap");
+  const chips = Array.from(el.querySelectorAll<HTMLElement>(".wk-shot .shot-chip, .wk-shot .shot-pill"));
+  const P0 = shot ? PRE : 0, off = shot ? 1 : 0;
   const manual = rows.filter((r) => !r.classList.contains("is-person"));
   const keys: [number, number, number, number][] = [[FIX[1], 50, 50, 1]];
   zones.forEach((z, k) => { keys.push([ARRIVE[k], z.x, 40, 1.5], [ARRIVE[k] + HOLD, z.x, 40, 1.5]); });
@@ -74,23 +83,43 @@ function drawer(el: HTMLElement, c: Case) {
   let lastN = "";
   const isl = { t: 0, open: 0, fade: 1, shown: 0 };
 
-  return (u: number) => {
+  return (uu: number) => {
+    /* The live system first: the screenshot holds, pans down a little, then fades into the map. */
+    if (shot && lap) {
+      const gone = smooth(seg(uu, P0 * 0.62, P0));
+      shot.style.opacity = (1 - gone).toFixed(3);
+      shot.style.transform = `translate(-50%,-50%) scale(${(1 - gone * 0.08).toFixed(4)})`;
+      shot.style.visibility = gone >= 1 ? "hidden" : "";
+      shot.style.setProperty("--tilt", smooth(seg(uu, 0, P0 * 0.7)).toFixed(4));
+      lap.style.opacity = gone.toFixed(3);
+      /* the labels are there when the case arrives, and leave a little before the window */
+      chips.forEach((ch, i) => { const k = 1 - smooth(seg(uu, P0 * 0.45 - i * 0.012, P0 * 0.62 - i * 0.012)); ch.style.opacity = k.toFixed(3); ch.style.translate = `0 ${((1 - k) * -0.5).toFixed(3)}rem`; });
+    }
+    const u = P0 ? Math.max(0, (uu - P0) / (1 - P0)) : uu;
     /* the copy: one beat at a time, cross-faded over a long stretch */
     let active = 0;
     beats.forEach((b, k) => {
-      const a = EDGES[k], z = EDGES[k + 1];
-      const inn = a < 0 ? 1 : smooth(seg(u, a, a + 0.045)), off = z > 1 ? 0 : smooth(seg(u, z - 0.035, z));
-      b.style.opacity = (inn * (1 - off)).toFixed(3);
-      b.style.transform = `translate3d(0,${((1 - inn) * 0.75 - off * 0.75).toFixed(3)}rem,0)`;
-      if (u >= a && u < z) active = k;
+      if (off && k === 0) {
+        const o = 1 - smooth(seg(uu, P0 - 0.035, P0));
+        b.style.opacity = o.toFixed(3);
+        b.style.transform = `translate3d(0,${(-(1 - o) * 0.75).toFixed(3)}rem,0)`;
+        return;
+      }
+      const j = k - off, a = EDGES[j], z = EDGES[j + 1];
+      const inn = a < 0 ? (off ? smooth(seg(uu, P0 - 0.01, P0 + 0.035)) : 1) : smooth(seg(u, a, a + 0.045)), out = z > 1 ? 0 : smooth(seg(u, z - 0.035, z));
+      b.style.opacity = (inn * (1 - out)).toFixed(3);
+      b.style.transform = `translate3d(0,${((1 - inn) * 0.75 - out * 0.75).toFixed(3)}rem,0)`;
+      if (uu >= P0 && u >= Math.max(a, 0) && u < z) active = k;
     });
 
     /* The island runs on its own clock, like the real one: scroll decides what it says, time decides how fast it moves.
        It opens once, stays open through the project, and swaps its message with a short fade, so every line can be read. */
     const now = performance.now(), dt = Math.min(0.05, isl.t ? (now - isl.t) / 1000 : 0);
     isl.t = now;
-    const want = u > 0.015 && u < 0.995 ? 1 : 0;
+    /* closed while the screenshot shows, so nothing covers it */
+    const want = uu > P0 + 0.015 && uu < 0.995 ? 1 : 0;
     isl.open += (want - isl.open) * (1 - Math.exp(-dt / 0.16));
+    active = Math.max(0, active - off);
     if (active !== isl.shown) { isl.fade -= dt / 0.16; if (isl.fade <= 0) { isl.fade = 0; isl.shown = active; } }
     else isl.fade = Math.min(1, isl.fade + dt / 0.32);
     const textOn = isl.fade * Math.max(0, (isl.open - 0.7) / 0.3);

@@ -22,6 +22,8 @@ class Cloud {
   }
 }
 const TAU = Math.PI * 2;
+/* The bottleneck's funnel: where along a lane (0 to 1) the junction sits, and how far the lanes close in there. Shared with the shader. */
+const BN_J = 0.667, BN_NECK = 0.06;
 let seed = 19;
 const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
@@ -256,38 +258,54 @@ function buildWorld(q: number) {
   ], 0.18, 0, q, 8, false, (g) => solidGear(c, g, T3, q * 0.8, 8, 1));
   casing(c, -10, -30, () => 6.2, q);
 
-  /* ---- 2. The tangle: lines going everywhere, which at the end of the problem section straighten out. ---- */
-  c.group = 4;
-  const lines = 24;
-  for (let i = 0; i < lines; i++) {
-    const row = i % 6, col = Math.floor(i / 6), tx = (row - 2.5) * 1.75, ty = (col - 1.5) * 1.75 - 0.2;
-    const pts: [number, number, number][] = [];
-    const steps = 5;
-    for (let s = 0; s <= steps; s++) { const z = -7 - (s / steps) * 21; pts.push([(rnd() - 0.5) * 10, (rnd() - 0.5) * 10, z + (rnd() - 0.5) * 2.4]); }
-    const curve = new CatmullRomCurve3(pts.map((p) => new Vector3(...p)), false, "centripetal");
-    const len = curve.getLength(), N = Math.round(len * 3.2) + 8, P = new Vector3(), T = new Vector3(), A = new Vector3(), B = new Vector3();
-    const r = 0.15, sides = Math.max(6, Math.round(12 * Math.sqrt(q)));
+  /* ---- 2. The bottleneck: every lane of work funnels into one junction, the founder, and jams there.
+     At the end of the problem section the lanes straighten into parallel paths and the work flows through.
+     The funnel shape is shared with the shader (see FUNNEL), so the units can travel it there. ---- */
+  const lanes = 24, BZ0 = -7, BZ1 = -28;
+  const funnel = (sx: number, sy: number, t: number): [number, number, number] => { const e = Math.min(1, t / BN_J), k = e * e * (3 - 2 * e), rad = 1 + (BN_NECK - 1) * k; return [sx * rad, sy * rad, BZ0 + (BZ1 - BZ0) * t]; };
+  /* Lanes are spaced evenly round the junction, in the order of their straight paths, so the opening reads as the funnel unfolding. */
+  const paths = Array.from({ length: lanes }, (_, i) => [((i % 6) - 2.5) * 1.75, (Math.floor(i / 6) - 1.5) * 1.75 - 0.2]).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0]));
+  for (let i = 0; i < lanes; i++) {
+    const [tx, ty] = paths[i], ang = -Math.PI + ((i + 0.5) / lanes) * TAU, R = i % 2 ? 4.9 : 3.4, sx = Math.cos(ang) * R, sy = Math.sin(ang) * R;
+    const N = Math.round(21 * 3.2) + 8, sides = Math.max(6, Math.round(12 * Math.sqrt(q)));
     let prev: number[][] | null = null, prevAlt: number[][] | null = null;
+    c.group = 4;
     for (let n = 0; n <= N; n++) {
-      const t = n / N;
-      curve.getPointAt(t, P); curve.getTangentAt(t, T);
-      A.set(T.y, -T.x, 0.3).cross(T).normalize(); B.crossVectors(T, A);
-      const fz = -7 - t * 21;
+      const t = n / N, P = funnel(sx, sy, t), fz = P[2], e = Math.min(1, t / BN_J);
+      const r = 0.15 * (1 - 0.55 * e * e);
       c.flow = [t * 34, 1.1, 0];
       const cur: number[][] = [], curAlt: number[][] = [];
       for (let k = 0; k < sides; k++) {
-        const a = (k / sides) * TAU, ca = Math.cos(a) * r, sa = Math.sin(a) * r;
-        const v = [P.x + A.x * ca + B.x * sa, P.y + A.y * ca + B.y * sa, P.z + A.z * ca + B.z * sa], w = [tx + ca, ty + sa, fz];
+        const a = (k / sides) * TAU, ca = Math.cos(a), sa = Math.sin(a);
+        const v = [P[0] + ca * r, P[1] + sa * r, fz], w = [tx + ca * 0.15, ty + sa * 0.15, fz];
         cur.push(v); curAlt.push(w);
-        c.p.push(v[0], v[1], v[2]); c.n.push(0, 0, 0); c.r.push(...c.rot); c.f.push(...c.flow); c.a.push(w[0], w[1], w[2]); c.g.push(c.group);
+        c.p.push(v[0], v[1], v[2]); c.n.push(0, 0, 0); c.r.push(0, 0, 0); c.f.push(...c.flow); c.a.push(w[0], w[1], w[2]); c.g.push(4);
       }
-      /* A hoop every few steps and four long edges: reads as a pipe, not as dust. */
-      const seg = (u: number[], uA: number[], v: number[], vA: number[]) => { c.lp.push(u[0], u[1], u[2], v[0], v[1], v[2]); c.ln_n.push(0, 0, 1, 0, 0, 1); c.la.push(uA[0], uA[1], uA[2], vA[0], vA[1], vA[2]); for (let e = 0; e < 2; e++) { c.lr.push(...c.rot); c.lf.push(...c.flow); c.lg.push(c.group); } };
+      const seg = (u: number[], uA: number[], v: number[], vA: number[]) => { c.lp.push(u[0], u[1], u[2], v[0], v[1], v[2]); c.ln_n.push(0, 0, 1, 0, 0, 1); c.la.push(uA[0], uA[1], uA[2], vA[0], vA[1], vA[2]); for (let e2 = 0; e2 < 2; e2++) { c.lr.push(0, 0, 0); c.lf.push(...c.flow); c.lg.push(4); } };
       if (n % 3 === 0) for (let k = 0; k < sides; k++) { const m = (k + 1) % sides; seg(cur[k], curAlt[k], cur[m], curAlt[m]); }
       if (prev && prevAlt) for (let k = 0; k < sides; k += Math.ceil(sides / 4)) seg(prev[k], prevAlt[k], cur[k], curAlt[k]);
       prev = cur; prevAlt = curAlt;
     }
+    /* Units of work riding the lane. The shader places them: aAlt holds the lane's start and the unit's phase, aRot.yz its straight path. */
+    const units = Math.round(22 * Math.sqrt(q));
+    for (let u = 0; u < units; u++) {
+      const s0 = (u + (i % 2) * 0.5 + rnd() * 0.12) / units, h = 0.125;
+      const C: P3[] = [[-h, -h, -h], [h, -h, -h], [h, h, -h], [-h, h, -h], [-h, -h, h], [h, -h, h], [h, h, h], [-h, h, h]];
+      const put = (o: P3) => { c.p.push(...o); c.n.push(0, 0, 0); c.r.push(0, tx, ty); c.f.push(0, 1, 0); c.a.push(sx, sy, s0); c.g.push(5); };
+      for (const o of C) put(o);
+      for (const [i0, i1] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) {
+        const A = C[i0], B = C[i1];
+        put([(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2]);
+        c.lp.push(...A, ...B); c.ln_n.push(0, 0, 1.6, 0, 0, 1.6); c.la.push(sx, sy, s0, sx, sy, s0);
+        for (let e2 = 0; e2 < 2; e2++) { c.lr.push(0, tx, ty); c.lf.push(0, 1, 0); c.lg.push(5); }
+      }
+    }
   }
+  /* The junction: one collar every lane has to squeeze through. It strains as the work piles up, then opens wide. */
+  c.group = 6; c.flow = [0, 0, 0]; c.alt = [0, 0, 0]; c.rot = [0, 0, 0];
+  const ZJ = BZ0 + (BZ1 - BZ0) * BN_J;
+  for (const [dz, r, n] of [[-0.22, 0.7, 150], [-0.22, 0.6, 130], [0.22, 0.7, 150], [0.22, 0.6, 130], [0.22, 0.34, 80]] as const) ring(c, ZJ + dz, r, Math.round(n * Math.max(0.5, q)));
+  for (let k = 0; k < 24; k++) { const a = (k / 24) * TAU; c.ln(Math.cos(a) * 0.7, Math.sin(a) * 0.7, ZJ - 0.22, Math.cos(a) * 0.7, Math.sin(a) * 0.7, ZJ + 0.22); c.ln(Math.cos(a) * 0.6, Math.sin(a) * 0.6, ZJ + 0.22, Math.cos(a) * 0.7, Math.sin(a) * 0.7, ZJ + 0.22); }
   c.group = 0; c.alt = [0, 0, 0]; c.flow = [0, 0, 0];
 
   /* ---- 3. The gear room: one train of real meshing gears, so one input drives everything. ---- */
@@ -461,16 +479,51 @@ const SOLID_FS = `precision highp float; uniform float t, resX, resY, veil, dim;
       }`;
 const VS = /* glsl */ `
 attribute vec3 aRot; attribute vec3 aFlow; attribute vec3 aAlt; attribute float aGroup; attribute vec3 aN;
-uniform float t, tidy, dpr, dim, fogFar, clipZ, hallFade; uniform float isLine; uniform vec2 lampC;
+uniform float t, tidy, jam, ft, dpr, dim, fogFar, clipZ, hallFade; uniform float isLine; uniform vec2 lampC;
 varying float vA; varying float vL;
+/* The bottleneck's funnel, the same as in buildWorld: lanes close in towards the junction at J. */
+const float BJ=${BN_J.toFixed(3)}, NECK=${BN_NECK.toFixed(3)};
+vec2 funnel(vec2 s,float u){ float e=min(1.,u/BJ); return s*(1.+(NECK-1.)*e*e*(3.-2.*e)); }
 void main(){
   vec3 p=position;
-  float g=aGroup, alpha=1.;
-  if(g>3.5){
+  float g=aGroup, alpha=1., glow=-1.;
+  if(g>3.5&&g<4.5){
     float k=smoothstep(0.,1.,tidy);
     p=mix(position,aAlt,k);
     float un=1.-k;
-    p+=un*.05*vec3(sin(t*2.1+position.z*2.),cos(t*1.7+position.x*3.),0.);
+    p+=un*(.03+.03*jam)*vec3(sin(t*2.1+position.z*2.),cos(t*1.7+position.x*3.),0.);
+    /* Where the lanes run together they would only be a white smudge, so they give way to the junction itself. */
+    alpha*=mix(smoothstep(.5,1.7,length(position.xy)),1.,smoothstep(.25,.75,k));
+  } else if(g>4.5&&g<5.5){
+    /* A unit of work. Free, it rides its lane. As the load grows more units arrive, queue nose to tail behind the junction,
+       and only one at a time gets through. Once the lanes straighten, everything flows. */
+    float k=smoothstep(0.,1.,tidy), jamE=jam*(1.-k);
+    float h=fract(sin(aAlt.z*917.3+aAlt.x*13.1+aAlt.y*7.7)*43758.5453);
+    float s=fract(aAlt.z+ft), L0=length(aAlt.xy);
+    vec2 dir=aAlt.xy/L0;
+    float before=step(s,BJ);
+    float sq=mix(s,BJ-(BJ-s)*mix(1.,.5,jamE),before);
+    float near=before*smoothstep(BJ-.34,BJ,sq);
+    /* Two shells of lanes: the queue can't close in further than the mouth of the junction. */
+    float rad=length(funnel(aAlt.xy,sq))*mix(0.,1.,before);
+    rad=max(rad,before*jamE*(.98+.34*step(4.,L0)));
+    vec3 c=vec3(mix(dir*rad,aRot.yz,k),-7.-21.*sq);
+    c.xy+=jamE*near*.022*vec2(sin(t*21.+h*40.),cos(t*18.+h*30.));
+    /* Every block is squared up to its lane, then to the straight path. */
+    vec2 r=normalize(mix(dir,vec2(1.,0.),max(k,1.-before))+vec2(.0001));
+    p=c+vec3(r.x*position.x-r.y*position.y,r.y*position.x+r.x*position.y,position.z*1.35);
+    alpha*=smoothstep(0.,.04,s)*smoothstep(1.,.94,s);
+    alpha*=smoothstep(h-.08,h+.02,mix(.28,1.05,jam));
+    alpha*=mix(mix(step(.95,h),1.,smoothstep(.25,.75,k)),1.,before);
+    glow=mix(.3,.2+.8*near,jamE);
+  } else if(g>5.5){
+    /* The junction: it shakes under the load, then opens wide and fades as the lanes take over. */
+    float k=smoothstep(0.,1.,tidy), jamE=jam*(1.-k);
+    p.xy*=1.+4.6*k;
+    /* It shakes as one solid part. */
+    p.xy+=jamE*jamE*.028*vec2(sin(t*37.),cos(t*31.));
+    alpha*=1.-.92*k;
+    glow=.15*(1.-k)*jamE;
   }
   if(aFlow.z>0.){ float L=aAlt.y, z0=aAlt.x; p.z=z0+mod(p.z-z0-t*aFlow.z,L); float e=(p.z-z0)/L; alpha*=smoothstep(0.,.06,e)*smoothstep(1.,.94,e); }
   if(aRot.x!=0.){ float a=t*aRot.x,c=cos(a),s=sin(a); vec2 d=p.xy-aRot.yz; p.xy=aRot.yz+vec2(c*d.x-s*d.y,s*d.x+c*d.y); if(position.z>-9.) p.z+=.16*sin(t*.55+aRot.y*.7+aRot.z*.5); }
@@ -502,8 +555,9 @@ void main(){
   float dist=-mv.z;
   float fog=smoothstep(fogFar,fogFar*.2,dist)*smoothstep(1.2,6.,dist);
   float bright=aFlow.y;
-  float pulse=bright>0.?(aFlow.z>0.?.75:pow(.5+.5*sin(aFlow.x*.62-t*2.4),10.)):0.;
-  if(g>3.5) pulse*=smoothstep(.3,1.,tidy)*.9+.1;
+  float pulse=glow>=0.?glow:bright>0.?(aFlow.z>0.?.75:pow(.5+.5*sin(aFlow.x*.62-t*2.4),10.)):0.;
+  if(g>3.5&&g<4.5) pulse*=smoothstep(.3,1.,tidy)*.9+.1;
+  if(glow>=0.) bright=1.;
   vL=clamp(pulse*bright,0.,1.);
   float strong=g>3.5?1.9:1.;
   vA=alpha*fog*(isLine>.5?.24:.62)*strong*dim*lit+vL*fog*alpha*.9*min(1.,dim*1.4);
@@ -512,12 +566,14 @@ void main(){
 }`;
 const FS = /* glsl */ `
 precision highp float;
-uniform vec2 band, edge; uniform float veil, resX, resY, navFade, outside, paperK;
+uniform vec2 band, edge; uniform float veil, resX, resY, navFade, outside, paperK, top;
 varying float vA; varying float vL;
 void main(){
   bool paper=gl_FragCoord.y<band.y&&gl_FragCoord.y>band.x;
   /* A long, soft fall-off across the whole screen, never a shape: most of the copy sits to the left. */
   float a=vA*mix(1.,mix(.12,1.,smoothstep(edge.x,edge.y,gl_FragCoord.x/resX)),veil)*mix(1.,smoothstep(.93,.82,gl_FragCoord.y/resY),navFade);
+  /* On phones the copy sits on top instead, so the same fall-off runs down the screen. */
+  a*=mix(1.,mix(1.,.1,smoothstep(.58,.84,gl_FragCoord.y/resY)),top);
   if(paper){ vec3 c=mix(vec3(.08,.1,.06),vec3(.34,.5,.03),vL); gl_FragColor=vec4(c*a*1.25,a*1.25)*paperK; }
   else { vec3 c=mix(vec3(.76,.8,.72),vec3(.9,.95,.02),vL); gl_FragColor=vec4(c*a*outside,0.); }
 }`;
@@ -562,7 +618,7 @@ export async function createMachine(canvas: HTMLCanvasElement, opts: { mobile: b
   const world = buildWorld(q);
   await breathe();
 
-  const uni = { t: { value: 0 }, tidy: { value: 0 }, dpr: { value: ratio }, dim: { value: 1 }, fogFar: { value: 40 }, hallFade: { value: 0 }, lampC: { value: new Vector2(9, 2) }, clipZ: { value: -999 }, band: { value: new Vector2(-1, -1) }, veil: { value: 0 }, resX: { value: 1 }, resY: { value: 1 }, navFade: { value: 0 }, outside: { value: 1 }, paperK: { value: 1 }, edge: { value: new Vector2(0.12, 0.72) } };
+  const uni = { t: { value: 0 }, tidy: { value: 0 }, jam: { value: 0 }, ft: { value: 0 }, top: { value: 0 }, dpr: { value: ratio }, dim: { value: 1 }, fogFar: { value: 40 }, hallFade: { value: 0 }, lampC: { value: new Vector2(9, 2) }, clipZ: { value: -999 }, band: { value: new Vector2(-1, -1) }, veil: { value: 0 }, resX: { value: 1 }, resY: { value: 1 }, navFade: { value: 0 }, outside: { value: 1 }, paperK: { value: 1 }, edge: { value: new Vector2(0.12, 0.72) } };
   const blend = { blending: CustomBlending, blendEquation: AddEquation, blendSrc: OneFactor, blendDst: OneMinusSrcAlphaFactor, transparent: true, depthWrite: false, depthTest: true } as const;
   const geom = (p: number[], r: number[], f: number[], a: number[], g: number[], n: number[]) => {
     const G = new BufferGeometry();
@@ -736,7 +792,7 @@ export async function createMachine(canvas: HTMLCanvasElement, opts: { mobile: b
       chainScene.visible = was;
     },
     lowerQuality() { if (ratio <= 1) return; ratio = Math.max(1, ratio - 0.25); size(); },
-    draw(s: { chain: { y: number; turn: number; move: number; t: number }; stack: { d: number; dt: number }; navFade: number; edge: [number, number]; shift: [number, number]; clipZ: number; fogFar: number; t: number; pos: Vector3; look: Vector3; roll: number; tidy: number; dim: number; veil: number; speed: number; bandTop: number; bandBottom: number; outside?: number }) {
+    draw(s: { chain: { y: number; turn: number; move: number; t: number }; stack: { d: number; dt: number }; navFade: number; edge: [number, number]; shift: [number, number]; clipZ: number; fogFar: number; t: number; pos: Vector3; look: Vector3; roll: number; tidy: number; jam?: number; ft?: number; top?: number; dim: number; veil: number; speed: number; bandTop: number; bandBottom: number; outside?: number }) {
       const vhNow = canvas.clientHeight;
       chainScene.visible = !!chainParts && s.chain.y + vhNow > chainTop && s.chain.y < chainEnd;
       if (chainParts && chainScene.visible) {
@@ -768,7 +824,7 @@ export async function createMachine(canvas: HTMLCanvasElement, opts: { mobile: b
         st.frame.set(done * B, 0, gap);
         st.glow.set(done * B, 0, gap);
       }
-      uni.edge.value.set(...s.edge); uni.navFade.value = s.navFade; solids.visible = s.pos.z > -3 && (s.outside ?? 1) > 0.003; uni.t.value = s.t; uni.tidy.value = s.tidy; uni.dim.value = s.dim; uni.veil.value = s.veil; uni.fogFar.value = s.fogFar; uni.clipZ.value = s.clipZ;
+      uni.edge.value.set(...s.edge); uni.navFade.value = s.navFade; solids.visible = s.pos.z > -3 && (s.outside ?? 1) > 0.003; uni.t.value = s.t; uni.tidy.value = s.tidy; uni.jam.value = s.jam ?? 0; uni.ft.value = s.ft ?? 0; uni.top.value = s.top ?? 0; uni.dim.value = s.dim; uni.veil.value = s.veil; uni.fogFar.value = s.fogFar; uni.clipZ.value = s.clipZ;
       /* From screen pixels, top down, to GL pixels, bottom up. */
       const H = renderer.domElement.height, k = H / canvas.clientHeight;
       uni.band.value.set(H - s.bandBottom * k, H - s.bandTop * k);

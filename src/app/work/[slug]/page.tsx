@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { Glyph } from "@/components/Glyph";
 import { Laptop } from "@/components/Laptop";
+import { ShotCard } from "@/components/ShotCard";
 import { Lift } from "@/components/Lift";
 import { Nav } from "@/components/Nav";
 import { BRAND, SystemMap } from "@/components/SystemMap";
@@ -79,6 +80,13 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           <p className="label cs-kick"><span className="wk-num">{String(i + 1).padStart(2, "0")}</span><span className="cs-name">{c.name}</span><span>{c.kicker}</span></p>
           <h1 className="d cs-h1">{c.headline}</h1>
         </header>
+
+        {c.shot && (
+          <div className="wrap cs-device">
+            <ShotCard c={c} className="cs-shot" eager />
+            <p className="fine cs-cap">The live system. {c.shot.caption}</p>
+          </div>
+        )}
 
         <div className="wrap cs-device">
           <div className="sm-static"><Laptop app={c.hub[0]}><SystemMap c={c} /></Laptop></div>

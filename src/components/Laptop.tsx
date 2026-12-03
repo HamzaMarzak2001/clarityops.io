@@ -20,3 +20,4 @@ export function Laptop({ app, island, children }: { app: string; island?: ReactN
     </div>
   );
 }
+
