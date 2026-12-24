@@ -1,0 +1,101 @@
+/* The home page is one deal sheet. Printed parts are Sora, filled-in parts are JetBrains Mono, and lime is only ever what is due today. */
+body:has(.sheet-page) { background: #fff; }
+.sheet-page { display: flow-root; min-height: 100svh; background: #fff; color: #000; --line: 1px solid #000; }
+.sheet-page :focus-visible { outline: 3px solid #000; outline-offset: 2px; border-radius: 0; }
+.sheet-page ::selection { background: var(--lime-2); color: #000; }
+
+.sh { margin: 1.25rem; border: var(--line); font-weight: 400; line-height: 1.45; }
+.sh .logo-dark { display: none; } .sh .logo-light { opacity: 1; } .sh .logo { margin-left: 0; }
+
+.sh-top { display: grid; grid-template-columns: auto 1fr auto; border-bottom: var(--line); }
+.sh-top > * { display: flex; align-items: center; min-height: 4rem; padding-inline: 1.25rem; }
+.sh-top > * + * { border-left: var(--line); }
+.sh-top p { font-size: 0.9375rem; }
+.sh-call { background: #000; color: #fff; font-weight: 500; }
+.sh-call:hover, .sh-go button[type="submit"]:hover { background: #2b3024; }
+
+.sh-say { display: grid; grid-template-columns: 7fr 5fr; border-bottom: var(--line); }
+.sh-say h1 { padding: 1.5rem 1.25rem 1.625rem; font-size: 2.125rem; font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
+.sh-say p { display: flex; align-items: center; padding: 1.25rem; border-left: var(--line); font-size: 1.0625rem; }
+.sh-say p { text-wrap: pretty; }
+
+.sh-addr { position: relative; display: grid; grid-template-columns: 1fr auto; border-bottom: var(--line); }
+.sh-addr label { position: absolute; left: 1.25rem; top: 0.875rem; font-size: 0.875rem; }
+.sh-addr input { min-width: 0; height: 9rem; padding: 2.25rem 1.25rem 0.5rem; background: none; border: 0; border-radius: 0; font-family: var(--font-mono); font-size: 3.5rem; font-weight: 400; letter-spacing: -0.05em; color: #000; caret-color: #000; }
+.sh-addr input[data-size="m"] { font-size: 2.5rem; } .sh-addr input[data-size="s"] { font-size: 1.625rem; }
+.sh-addr input::placeholder { color: #8b9184; opacity: 1; }
+.sh-addr input[aria-invalid]::placeholder { color: #b42318; }
+.sh-addr input:focus { outline: none; }
+.sh-addr:focus-within { box-shadow: inset 0 -4px 0 #000; }
+.sh-go { display: grid; grid-template-rows: 1fr auto; width: 15rem; border-left: var(--line); }
+.sh-go button { cursor: pointer; padding: 0 1.25rem; text-align: left; font-size: 1.0625rem; font-weight: 500; }
+.sh-go button[type="submit"] { background: #000; color: #fff; }
+.sh-go .sh-alt { min-height: 2.75rem; font-size: 0.9375rem; font-weight: 400; } .sh-go .sh-alt:hover { background: #eef0ea; }
+
+.sh-stages { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: var(--line); font-size: 0.9375rem; }
+.sh-stages li { padding: 0.6875rem 1.25rem; color: #6c7265; transition: background-color 160ms, color 160ms; }
+.sh-stages li + li { border-left: var(--line); }
+.sh-stages [data-past] { color: #000; }
+.sh-stages [aria-current] { background: #000; color: #fff; }
+
+.sh-body { display: grid; grid-template-columns: 7fr 5fr; }
+.sh table { width: 100%; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.sh thead th { height: 2.25rem; font-size: 0.875rem; font-weight: 400; color: #3b4236; }
+.sh th, .sh td { padding: 0 0.75rem; }
+.sh tr > :first-child { width: 3.5rem; padding-left: 1.25rem; } .sh tr > :nth-child(3) { width: 7.5rem; } .sh tr > :nth-child(4) { width: 10rem; }
+.sh tbody tr { height: 2.875rem; border-top: 1px solid #c9cec3; }
+.sh tbody th, .sh tbody td { font-family: var(--font-mono); font-size: 1rem; font-weight: 400; letter-spacing: -0.02em; }
+.sh tbody b { display: inline-block; font-weight: 400; }
+.sh .is-today { margin-left: -0.5rem; padding: 0.1875rem 0.5rem; background: var(--lime-2); font-weight: 500; }
+.sh [data-done] th { text-decoration: line-through; text-decoration-thickness: 1px; } .sh [data-done] { color: #6c7265; }
+.sh input[type="checkbox"] { appearance: none; display: grid; place-items: center; width: 1.375rem; height: 1.375rem; border: 1.5px solid #000; border-radius: 0; background: #fff; cursor: pointer; position: relative; }
+.sh input[type="checkbox"]::before { content: ""; position: absolute; inset: -0.75rem; }
+.sh input[type="checkbox"]:hover { background: #eef0ea; }
+.sh input[type="checkbox"]:checked { background: #000; }
+.sh input[type="checkbox"]:checked::after { content: ""; width: 0.375rem; height: 0.75rem; margin-top: -0.1875rem; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(42deg); }
+
+.sh-side { display: grid; grid-template-rows: 1fr 1fr; border-left: var(--line); }
+.sh-cell { padding: 0.5625rem 1.25rem 1rem; } .sh-cell + .sh-cell { border-top: var(--line); }
+.sh-cell h2 { font-size: 0.875rem; font-weight: 400; color: #3b4236; }
+.sh-files, .sh-mail { margin-top: 0.375rem; font-family: var(--font-mono); font-size: 1rem; letter-spacing: -0.02em; line-height: 1.5; overflow-wrap: anywhere; }
+.sh-files ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-left: 0.375rem; border-left: 1px solid #000; }
+.sh-files li { position: relative; padding-left: 1.125rem; font-size: 0.9375rem; } .sh-files li::before { content: ""; position: absolute; left: 0; top: 0.75rem; width: 0.75rem; border-top: 1px solid #000; }
+.sh-files li:nth-child(even)::before { display: none; } .sh-files li:nth-child(even) { padding-left: 0; }
+.sh-files .is-none { grid-column: 1 / -1; color: #5a6052; }
+.sh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.125rem 2rem; padding: 0.625rem 1.25rem; border-top: var(--line); font-size: 0.875rem; } .sh-foot span:last-child { color: #5a6052; } .sh-foot span:first-child { font-weight: 500; }
+
+/* Filled-in text prints from left to right, one character at a time. */
+.mo .ink { display: inline-block; max-width: 100%; vertical-align: top; animation: print calc(var(--n) * 14ms) steps(var(--n)) var(--at) both; }
+.mo .sh input[type="checkbox"], .mo .sh-mail { animation: stamp 1ms linear var(--at, 0ms) both; }
+.mo .sh-mail { --at: 120ms; }
+/* The end is reached a moment early, so rounding can never leave the last character hidden. */
+@keyframes print { from { clip-path: inset(-20% 100% -20% 0); } 99%, to { clip-path: inset(-20% -1ch -20% 0); } }
+@keyframes stamp { from { visibility: hidden; } to { visibility: visible; } }
+
+@media (max-width: 1023px) {
+  .sh { margin: 0.625rem; }
+  .sh-top { grid-template-columns: 1fr auto; } .sh-top p { display: none; } .sh-top > * { min-height: 3.5rem; padding-inline: 1rem; }
+  .sh-say { grid-template-columns: 1fr; } .sh-say h1 { padding: 1.25rem 1rem 1rem; font-size: 1.75rem; } .sh-say p { padding: 0 1rem 1.25rem; border-left: 0; }
+  .sh-addr { grid-template-columns: 1fr; } .sh-addr label { left: 1rem; }
+  .sh-addr input { height: 6.5rem; padding-inline: 1rem; font-size: 1.5rem; } .sh-addr input[data-size="m"] { font-size: 1.25rem; } .sh-addr input[data-size="s"] { font-size: 1rem; }
+  .sh-go { grid-template: 3.5rem / 1fr 1fr; width: auto; border-left: 0; border-top: var(--line); } .sh-go button { padding-inline: 1rem; font-size: 1rem; } .sh-go .sh-alt { line-height: 1.25; }
+  .sh-addr { scroll-margin-top: 0.625rem; } .sh-deal:not([data-on]) tbody tr { min-height: 2.75rem !important; }
+  .sh-stages { grid-template-columns: repeat(3, 1fr); font-size: 0.8125rem; } .sh-stages li { padding: 0.5rem 0.625rem; } .sh-stages li:nth-child(4) { border-left: 0; } .sh-stages li:nth-child(n + 4) { border-top: var(--line); }
+  .sh-body { grid-template-columns: 1fr; } .sh-side { border-left: 0; border-top: var(--line); grid-template-rows: auto; } .sh-cell { min-height: 6.5rem; padding-inline: 1rem; }
+  .sh thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sh table, .sh tbody { display: block; }
+  .sh tbody tr { display: grid; grid-template-columns: 3rem 1fr auto; align-items: center; height: auto; min-height: 3.75rem; padding: 0.5rem 1rem; } .sh tbody tr:first-child { border-top: 0; }
+  .sh tbody tr > :nth-child(n) { width: auto; padding: 0; }
+  .sh tbody tr > :nth-child(1) { grid-row: 1 / 3; } .sh tbody tr > :nth-child(2) { grid-area: 1 / 2 / 2 / 4; } .sh tbody tr > :nth-child(3) { grid-area: 2 / 2; color: #5a6052; font-size: 0.875rem; } .sh tbody tr > :nth-child(4) { grid-area: 2 / 3; font-size: 0.875rem; }
+  .sh-foot { padding-inline: 1rem; }
+}
+
+/* The booking form is the last part of the sheet. */
+.sheet-page #contact { margin: 0 1.25rem 1.25rem; padding-block: 4rem; border: var(--line); }
+.sheet-page #contact .wrap { width: auto; margin-inline: 1.25rem; }
+.sheet-page #contact .d { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; }
+.sheet-page #contact .fine { font-family: inherit; font-size: 0.875rem; }
+.sheet-page #contact .btn-p { background: #000; color: #fff; border-radius: 0; } .sheet-page #contact .btn-p::after { display: none; }
+.sheet-page #contact :is(.input, .chip) { border-radius: 0; border-color: #000; }
+.sheet-page #contact .steps i::after { background: #000; }
+@media (max-width: 1023px) { .sheet-page #contact { margin: 0 0.625rem 0.625rem; padding-block: 2.5rem; } .sheet-page #contact .wrap { margin-inline: 1rem; } .sheet-page #contact .d { font-size: 1.75rem; } }
