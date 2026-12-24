@@ -1,51 +1,34 @@
 # ClarityOps
 
-> ClarityOps is an operations and AI systems studio. It designs how growing companies run, then builds the systems, automation and AI agents that run them. Founder-led by Hamza Marzak, working worldwide.
-
-ClarityOps works with a small number of companies at a time. Usually founder-led, between 10 and 100 people, in a phase where the business has outgrown the way it runs. Over four years it has built operations for companies in construction, real estate, media, consumer brands and professional services, across three continents. Every engagement is led by the founder, from the first review to the handover.
+> ClarityOps builds deal systems for real estate investment teams: one place to run every deal, from new lead to closing. It works with the CRM the team already has. Founder-led by Hamza Marzak, based in Casablanca, working with US teams.
 
 Legal name: ClarityOps SARL. Website: https://clarityops.io
 
-## What ClarityOps does
+## Who it is for
 
-Three layers, one operation: design the structure, connect it, then put AI to work inside it. In that order.
+US teams of 3 to 15 people that buy houses off-market, already pay for leads, and have several deals open. It is not for people who work alone, teams still looking for their first deals, or anyone who wants leads found, texted or cold called for them.
 
-- Operations design: map how work actually moves through a company (who decides, where things stall, what lives in one person's head), then design the operation it should run on.
-- Systems & automation: one source of truth for the work, connected to the tools the company already pays for. Information moves on its own. Nobody copies, chases or re-enters anything.
-- AI agents: agents with real jobs inside the system. They read documents, draft replies, update records and flag what needs a person. Built where they earn their place.
+## What the system does
 
-Tools: Notion, Make, n8n, Zapier, Claude and OpenAI, and the tools a team already uses. The stack is chosen for the operation, never the other way around.
+- Every deal on one board: each property by stage, with its contacts, notes and documents in one place.
+- Checklists for every stage: due diligence and escrow tasks appear on their own, each with an owner and a due date.
+- New deals set themselves up: a new lead opens the deal, its Google Drive folder and its first tasks.
+- Property facts filled in: AI reads the property report and fills in the basic facts. The team decides the value and the offer.
+- One email each morning: everyone gets their own open tasks.
+- Calls on the right deal: calls from the team's dialer are logged on the deal they belong to.
 
-## How an engagement works
+## How it works
 
-- Operations Review: a review of how the company runs today. Every process that matters is mapped to find where time, money and attention leak. The client receives a written diagnosis, a system blueprint and a fixed proposal. If the right answer is not to build, ClarityOps says so.
-- System Build: design, build, migrate and train. Working parts within the first two weeks, with every stage approved before the next. The system is live, documented and in use before handover.
-- Partnership: ClarityOps stays on as the operations team. New automations, new agents and new parts of the business brought into the system. One monthly engagement, cancellable anytime.
+Live in 30 days from the day ClarityOps has the team's access and checklists: map, board, connect, move in. If it is late, ClarityOps keeps building at no extra cost and the monthly fee starts only once the system is live. After that, a monthly fee covers watching the automations, fixing what breaks, up to three hours of changes and a review call.
 
-The client owns what is built: their accounts, their data, their system. No licences and no lock-in.
-
-## Principles
-
-- Tools don't fix an operation nobody designed.
-- The best system is usually smaller than the one you have.
-- AI where it earns its place. If a rule can do it, a rule should do it.
-- Adoption is the deliverable.
-- We'd rather be rehired than relied on.
+It runs on Notion and Make in the client's own accounts. The client owns it.
 
 ## Links
 
-- [Home](https://clarityops.io/): the full studio page.
-- [Selected work](https://clarityops.io/#work): systems running today.
-- [Case study: Bourbon Holdings](https://clarityops.io/work/bourbon-holdings): a real estate deal desk that opens, files and follows up on itself.
-- [Case study: Lighting supplier](https://clarityops.io/work/lighting-sales): leads that file themselves and quotes that go out in seconds.
-- [Case study: MAE Media](https://clarityops.io/work/mae-media): delivery, pipeline and cash for a media agency in one system.
-- [Case study: Inspection reports](https://clarityops.io/work/inspection-reports): building inspection reports written in Arabic in one click.
+- [Home](https://clarityops.io/)
+- [Case study: a real estate investment team](https://clarityops.io/work/bourbon-holdings)
+- [Book a call](https://clarityops.io/#contact)
 - [Tools](https://clarityops.io/tools): apps and resources ClarityOps builds and shares.
-- [AgentPin](https://clarityops.io/agentpin): a free macOS panel by ClarityOps for watching, approving and messaging Claude agents.
-- [Approach](https://clarityops.io/#approach): Operations Review, System Build, Partnership.
-- [Studio](https://clarityops.io/#studio): Hamza Marzak, founder.
-- [FAQ](https://clarityops.io/#faq): common questions.
-- [Contact](https://clarityops.io/#contact): start with a short form, then book a call.
 
 ## Elsewhere
 

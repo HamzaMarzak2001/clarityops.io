@@ -5,13 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
 
 const links = [
-  { href: "#work", label: "Work" },
-  { href: "#what-we-do", label: "What we do" },
-  { href: "#approach", label: "Approach" },
-  { href: "#studio", label: "Studio" },
-  { href: "#stack", label: "Stack" },
-  { href: "#faq", label: "FAQ" },
-  { href: "/tools", label: "Tools" },
+  { href: "#what-it-does", label: "What it does" },
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#faq", label: "Questions" },
 ];
 /* Section links lead back to the home page from other pages; page links like /tools are used as they are. */
 const to = (base: string, href: string) => (href.startsWith("/") ? href : base + href);
@@ -64,7 +60,7 @@ export function Nav({ base = "" }: { base?: string }) {
               <li key={l.href}><a href={to(base, l.href)} aria-current={active === l.href || path === l.href ? "true" : undefined} className="nav-link">{l.label}</a></li>
             ))}
           </ul>
-          <a href={`${base}#contact`} className="btn btn-s nav-cta hidden lg:inline-flex">Start a conversation</a>
+          <a href={`${base}#contact`} className="btn btn-p nav-cta ml-auto lg:ml-0"><span>Book a call</span></a>
           <button type="button" onClick={() => setOpen(true)} aria-expanded={open} className="label nav-menu lg:hidden">Menu</button>
         </nav>
       </header>
@@ -79,7 +75,7 @@ export function Nav({ base = "" }: { base?: string }) {
               <li key={l.href}><a href={to(base, l.href)} onClick={() => setOpen(false)} className="block text-[2.5rem] font-semibold leading-[1.35] tracking-[-0.035em]">{l.label}</a></li>
             ))}
           </ul>
-          <a href={`${base}#contact`} onClick={() => setOpen(false)} className="btn btn-p"><span>Start a conversation</span></a>
+          <a href={`${base}#contact`} onClick={() => setOpen(false)} className="btn btn-p"><span>Book a call</span></a>
         </div>
       )}
     </>

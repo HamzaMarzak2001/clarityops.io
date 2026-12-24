@@ -10,8 +10,8 @@ const sora = Sora({ subsets: ["latin"], weight: ["300", "400", "500", "600"], va
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], weight: "500", style: "italic", variable: "--font-fraunces", display: "swap" });
 
-const title = "ClarityOps · Operations & AI Systems Studio";
-const description = "ClarityOps is an operations and AI systems studio. We design how founder-led companies run, then build the systems, automation and AI agents that run them.";
+const title = "ClarityOps · Deal systems for real estate investment teams";
+const description = "One place to run every deal, from new lead to closing. ClarityOps builds it around the CRM you already have, live in 30 days.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clarityops.io"),

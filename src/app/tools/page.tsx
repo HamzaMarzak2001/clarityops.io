@@ -80,7 +80,7 @@ export default function ToolsPage() {
 
         <section className="wrap cs-cta" aria-labelledby="tl-cta-h">
           <h2 id="tl-cta-h" className="d">Want a tool like this built around your team?</h2>
-          <a href="/#contact" className="btn btn-p mt-8"><span>Start a conversation</span></a>
+          <a href="/#contact" className="btn btn-p mt-8"><span>Book a call</span></a>
         </section>
       </main>
       <Footer base="/" />

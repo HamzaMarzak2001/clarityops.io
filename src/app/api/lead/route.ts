@@ -18,21 +18,26 @@ export async function POST(req: Request) {
   const hook = process.env.MAKE_CONTACT_WEBHOOK_URL;
   if (!hook) return NextResponse.json({ ok: true, saved: false });
 
-  const website = text(body.website, 500);
+  const crm = text(body.crm, 200), deals = text(body.deals, 50), from = text(body.from, 300);
+  /* The Make scenario files the note as it is, so the new answers ride on it until the scenario has fields of its own. */
+  const extra = [["CRM", crm], ["Open deals", deals], ["Came from", from]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
   const lead = {
     name,
     email,
     company: text(body.company, 200),
-    website: website && !/^https?:\/\//.test(website) ? `https://${website}` : website,
+    website: "",
     size: text(body.size, 50),
-    industry: text(body.industry, 200),
+    industry: "Real estate investment",
+    crm,
+    openDeals: deals,
+    cameFrom: from,
     slowing: Array.isArray(body.slow) ? body.slow.map((s) => text(s, 90).replace(/,/g, "")).filter(Boolean).slice(0, 6) : [],
-    note: text(body.note),
+    note: [text(body.note), extra].filter(Boolean).join("\n\n"),
     source: "Website",
     submittedAt: new Date().toISOString(),
   };
   /* The scenario emails these two as they are, before filing the lead in Notion. */
-  const rows: [string, string][] = [["Name", lead.name], ["Email", lead.email], ["Company", lead.company], ["Website", lead.website], ["Team size", lead.size], ["Industry", lead.industry], ["Slowing them down", lead.slowing.join(", ")], ["Note", lead.note]];
+  const rows: [string, string][] = [["Name", lead.name], ["Email", lead.email], ["Company", lead.company], ["Team size", lead.size], ["Gets lost most often", lead.slowing.join(", ")], ["Note", lead.note]];
   const subject = `New website lead: ${lead.name}${lead.company ? ` (${lead.company})` : ""}`;
   const html = `<table cellpadding="6" style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows.filter(([, v]) => v).map(([k, v]) => `<tr><td style="color:#666;vertical-align:top">${k}</td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`).join("")}</table>`;
 

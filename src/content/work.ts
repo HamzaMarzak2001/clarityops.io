@@ -1,5 +1,5 @@
 /* Selected work. Each case is told as a map of its system on a laptop, then the manual steps it removed.
-   Bourbon's and MAE's headlines are from COPY-DECK.md. Everything else is a draft for Hamza, built from his project notes and his own case-study content.
+   MAE's headline is from COPY-DECK.md. Everything else is a draft for Hamza, built from his project notes and his own case-study content.
    Outcomes only use numbers Hamza has published or that can be counted from the build. No client records appear anywhere. */
 
 export type Tool = { name: string; job: string; icon?: string; mark?: string };
@@ -31,11 +31,11 @@ export type Case = {
 export const cases: Case[] = [
   {
     slug: "bourbon-holdings",
-    shot: { src: "/work/shots/bourbon-holdings", w: 1700, h: 1014, chips: [0, 1], pill: 2, alt: "The deal desk in Notion: 49 active deals in a chart and every deal by status, type and source.", caption: "Every deal, from first lead to contract, in one Notion desk. Shown with sample data." },
+    shot: { src: "/work/shots/bourbon-holdings", w: 1700, h: 1014, chips: [0, 1], pill: 2, alt: "The deal system in Notion: 49 active deals in a chart and every deal by status, type and source.", caption: "Every deal, from first lead to contract, in one Notion workspace. Shown with sample data." },
     name: "Bourbon Holdings",
     kicker: "Real estate investment · Los Angeles",
-    headline: "A deal desk that opens, files and follows up on itself.",
-    hub: ["Deal desk", "one place for every deal"],
+    headline: "A deal system that opens, files and follows up on itself.",
+    hub: ["Deal system", "one place for every deal"],
     before: {
       title: "Five apps for every deal.",
       text: "A lead landed in one app. Someone made the Drive folder by hand, copied the summary doc, typed in the MLS comps, then tracked the call somewhere else. Every deal, every time.",
@@ -44,24 +44,24 @@ export const cases: Case[] = [
     zones: [
       { label: "Comes in", title: "A lead comes in.", text: "A new lead from InvestorFuse opens a deal on its own, and Make matches the contact so nobody is entered twice.", tools: [{ name: "InvestorFuse", job: "New leads", mark: "IF" }, { name: "Make", job: "Matches the contact", icon: "make" }], island: { title: "New deal opened", text: "Contact matched, no duplicates.", mark: "IF" } },
       { label: "Set up", title: "The deal sets itself up.", text: "Each deal gets its own Drive folder and a property summary doc, made from the template.", tools: [{ name: "Drive", job: "Deal folder", icon: "drive" }, { name: "Docs", job: "Property summary", icon: "docs" }], island: { title: "Folder and summary made", text: "Filed under the deal.", icon: "drive" } },
-      { label: "Reads itself", title: "AI reads the MLS report.", text: "The MLS report arrives by email, and Gemini writes the comps straight into the summary.", tools: [{ name: "Gemini", job: "Reads the MLS report", icon: "gemini" }], island: { title: "Comps written in", text: "Read from the MLS report.", icon: "gemini" } },
+      { label: "Reads itself", title: "AI reads the MLS report.", text: "The MLS report arrives by email, and AI fills in the basic property facts. The team adds the comps.", tools: [{ name: "Gemini", job: "Reads the MLS report", icon: "gemini" }], island: { title: "Property facts filled in", text: "Read from the MLS report.", icon: "gemini" } },
       { label: "On track", title: "Nothing slips.", text: "Every call is logged on the right deal with its recording, and refund windows send a reminder before they close.", tools: [{ name: "Smrtphone", job: "Logs every call", mark: "SP" }, { name: "Gmail", job: "Refund reminders", icon: "gmail" }], island: { title: "Call logged", text: "Recording on the right deal.", mark: "SP" } },
     ],
-    system: { title: "One deal desk that runs itself.", text: "Six automations run every day. The team steps in only to make the calls.", island: ["Six automations, every day", "One place for every deal."] },
+    system: { title: "One deal system for every property.", text: "Six automations handle the setup and the filing. The team adds the comps and makes the calls.", island: ["Six automations", "One place for every deal."] },
     unit: "Steps by hand per deal",
     rows: [
       { name: "Enter the new lead", mark: "IF" },
       { name: "Check for a duplicate contact", icon: "make" },
       { name: "Make the deal folder", icon: "drive" },
       { name: "Write the property summary", icon: "docs" },
-      { name: "Type in the MLS comps", icon: "gemini" },
+      { name: "Type in the property facts", icon: "gemini" },
       { name: "Log the call and recording", mark: "SP" },
       { name: "Track the refund window", icon: "gmail" },
+      { name: "Add comps, loans and value", icon: "docs", person: true },
       { name: "Call the seller", mark: "SP", person: true },
     ],
     outcomes: [
       { from: "5", to: "1", label: "Apps to run a deal" },
-      { from: "7", to: "0", label: "Steps by hand per deal" },
     ],
   },
   {

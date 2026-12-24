@@ -1,40 +1,34 @@
-import { Approach } from "@/components/Approach";
-import { ClientWords } from "@/components/ClientWords";
 import { Contact } from "@/components/Contact";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { Loader } from "@/components/Loader";
-import { Machine } from "@/components/Machine";
+import { Board } from "@/components/home/Board";
+import { Builder } from "@/components/home/Builder";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Opening } from "@/components/home/Opening";
+import { Problem } from "@/components/home/Problem";
+import { Fit, OurPromise } from "@/components/home/Promise";
+import { WhatItDoes } from "@/components/home/WhatItDoes";
+import { Lift } from "@/components/Lift";
 import { Nav } from "@/components/Nav";
-import { Principles } from "@/components/Principles";
-import { Stack } from "@/components/Stack";
-import { Studio } from "@/components/Studio";
-import { Thesis } from "@/components/Thesis";
-import { WhatWeDo } from "@/components/WhatWeDo";
-import { Work } from "@/components/Work";
+import "./home.css";
 
 export default function Home() {
   return (
     <>
-      <Loader />
-      <Machine />
+      <Lift />
       <Nav />
       <main>
-        <Hero />
-        <Thesis />
-        <Work />
-        <WhatWeDo />
-        {/* Approach and How we think sit on paper, in the same world as Selected work. */}
+        <Opening />
+        <Problem />
         <div className="paper-run">
-          <Approach />
-          <Principles />
+          <Board />
+          <WhatItDoes />
         </div>
-        <Studio />
-        <ClientWords />
-        {/* Near the end the page turns white: the stack, the questions, and the conversation. */}
+        <HowItWorks />
+        <OurPromise />
+        <div className="paper-run"><Fit /></div>
+        <Builder />
         <div className="paper-run white-run">
-          <Stack />
           <Faq />
           <Contact />
         </div>

@@ -5,10 +5,18 @@ import { type FormEvent, useEffect, useRef, useState } from "react";
 /* The booking embed loads only after the form is sent. */
 const Cal = dynamic(() => import("@calcom/embed-react"), { ssr: false });
 
-const sizes = ["1 to 10", "11 to 30", "31 to 100", "100+"];
-const slows = ["Work lives in too many places", "Reporting takes too long", "The founder is in every decision", "Hiring adds confusion", "We want AI to do real work", "Something else"];
+const sizes = ["1 to 2", "3 to 5", "6 to 15", "More than 15"];
+const open = ["0 to 2", "3 to 10", "More than 10"];
+const slows = ["Tasks and deadlines", "Documents", "Calls and notes", "Who is doing what", "Something else"];
 
-const empty = { name: "", email: "", company: "", website: "", size: "", industry: "", note: "", hp: "" };
+const empty = { name: "", email: "", company: "", size: "", deals: "", crm: "", note: "", hp: "" };
+
+/* Which page or ad the person came from. Read once, from the address they landed on. */
+const cameFrom = () => {
+  const q = new URLSearchParams(location.search);
+  const tags = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].map((k) => q.get(k)).filter(Boolean).join(" / ");
+  return [location.pathname, tags].filter(Boolean).join(" · ").slice(0, 300);
+};
 
 export function Contact() {
   const [step, setStep] = useState(1);
@@ -40,17 +48,21 @@ export function Contact() {
     moved.current = true;
     if (step === 3) {
       /* A failed save must never stop someone booking. */
-      fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...v, slow }), keepalive: true }).catch(() => {});
+      fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...v, slow, from: cameFrom() }), keepalive: true }).catch(() => {});
     }
     setStep((s) => Math.min(s + 1, 4));
   };
+
+  /* The answers also travel with the booking, so they arrive even if saving the lead fails. */
+  const notes = [["Company", v.company], ["Team size", v.size], ["Open deals", v.deals], ["CRM", v.crm], ["Gets lost", slow.join(", ")], ["Note", v.note]].filter(([, a]) => a).map(([k, a]) => `${k}: ${a}`).join("\n");
+  const tooSmall = v.size === sizes[0] && v.deals === open[0];
 
   return (
     <section id="contact" aria-labelledby="contact-h" className="sec">
       <div className="wrap grid12 gap-y-12">
         <div className="col-span-12 lg:col-span-6">
-          <h2 id="contact-h" className="d">Let&apos;s look at how your company runs.</h2>
-          <p className="body mt-6 text-muted">Tell us a little about the business. If it looks like a fit, you&apos;ll pick a time for a 30-minute introduction with Hamza.</p>
+          <h2 id="contact-h" className="d">Show us how a deal moves today.</h2>
+          <p className="body mt-6 text-muted">Answer a few questions, then pick a time for a 30-minute call with Hamza. We will look at where your deals get stuck and whether we can help.</p>
         </div>
         <form noValidate className="col-span-12 lg:col-span-5 lg:col-start-8" onSubmit={next}>
           <div role="img" aria-label={`Step ${Math.min(step, 3)} of 3`} className="steps">
@@ -69,7 +81,6 @@ export function Contact() {
                   {errors.email && <em id="err-email" className="fld-err">{errors.email}</em>}
                 </label>
                 <label className="fld"><span>Company</span><input className="input" name="company" autoComplete="organization" value={v.company} onChange={set("company")} /></label>
-                <label className="fld"><span>Website</span><input className="input" name="website" type="url" inputMode="url" autoComplete="url" value={v.website} onChange={set("website")} /></label>
                 <label className="sr-only" aria-hidden>Leave this empty<input tabIndex={-1} autoComplete="off" name="hp" value={v.hp} onChange={set("hp")} /></label>
               </div>
             )}
@@ -81,13 +92,19 @@ export function Contact() {
                     {sizes.map((s) => <label key={s}><input type="radio" name="size" value={s} checked={v.size === s} onChange={set("size")} className="sr-only" /><span className="chip">{s}</span></label>)}
                   </div>
                 </fieldset>
-                <label className="fld"><span>Industry</span><input className="input" name="industry" value={v.industry} onChange={set("industry")} /></label>
+                <fieldset className="mb-6">
+                  <legend className="mb-2 text-sm font-normal">Deals open right now</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {open.map((s) => <label key={s}><input type="radio" name="deals" value={s} checked={v.deals === s} onChange={set("deals")} className="sr-only" /><span className="chip">{s}</span></label>)}
+                  </div>
+                </fieldset>
+                <label className="fld"><span>Which CRM do you use?</span><input className="input" name="crm" autoComplete="off" value={v.crm} onChange={set("crm")} /></label>
               </div>
             )}
             {step === 3 && (
               <div>
                 <fieldset className="mb-6">
-                  <legend className="mb-2 text-sm font-normal">What&apos;s slowing the company down?</legend>
+                  <legend className="mb-2 text-sm font-normal">What gets lost most often?</legend>
                   <div className="flex flex-wrap gap-2">
                     {slows.map((s) => (
                       <label key={s}>
@@ -100,11 +117,17 @@ export function Contact() {
                 <label className="fld"><span>Note (optional)</span><textarea className="input min-h-24" name="note" value={v.note} onChange={set("note")} /></label>
               </div>
             )}
-            {step === 4 && (
+            {step === 4 && tooSmall && (
+              <div>
+                <p data-focus tabIndex={-1} className="h3">Thank you. This system is built for bigger teams, so a call may not be the best use of your time.</p>
+                <p className="body mt-4 text-muted">Hamza will read your answers and reply by email.</p>
+              </div>
+            )}
+            {step === 4 && !tooSmall && (
               <div>
                 <p data-focus tabIndex={-1} className="h3">Thank you. Pick a time that works for you.</p>
                 <div className="cal-box" data-lenis-prevent>
-                  <Cal calLink="clarityops.io/discovery" config={{ name: v.name, email: v.email, theme: "light" }} style={{ width: "100%", height: "100%", overflow: "auto" }} />
+                  <Cal calLink="clarityops.io/discovery" config={{ name: v.name, email: v.email, notes, theme: "light" }} style={{ width: "100%", height: "100%", overflow: "auto" }} />
                 </div>
               </div>
             )}

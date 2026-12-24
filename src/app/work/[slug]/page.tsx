@@ -60,7 +60,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "ClarityOps", item: site },
-          { "@type": "ListItem", position: 2, name: "Selected work", item: `${site}/#work` },
+          { "@type": "ListItem", position: 2, name: "Work", item: `${site}/` },
           { "@type": "ListItem", position: 3, name: c.name, item: url },
         ],
       },
@@ -76,7 +76,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
       <Nav base="/" />
       <main className="paper-run cs">
         <header className="wrap cs-hero">
-          <nav aria-label="Breadcrumb" className="label cs-crumb"><Link href="/#work">Selected work</Link><span aria-hidden>/</span><span>{c.name}</span></nav>
+          <nav aria-label="Breadcrumb" className="label cs-crumb"><Link href="/">ClarityOps</Link><span aria-hidden>/</span><span>{c.name}</span></nav>
           <p className="label cs-kick"><span className="wk-num">{String(i + 1).padStart(2, "0")}</span><span className="cs-name">{c.name}</span><span>{c.kicker}</span></p>
           <h1 className="d cs-h1">{c.headline}</h1>
         </header>
@@ -133,7 +133,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
                 {c.rows.map((r) => <tr key={r.name} className={r.person ? "is-person" : ""}><th scope="row">{r.name}</th><td>{r.person ? "You" : "By hand"}</td><td>{r.person ? "You" : "Automatic"}</td></tr>)}
               </tbody>
             </table>
-            <p className="fine mt-4">{manual.length} steps that used to be done by hand now run on their own. {c.rows.some((r) => r.person) ? "The one left is the one that needs a person." : ""}</p>
+            <p className="fine mt-4">{manual.length} steps that used to be done by hand now run on their own. {c.rows.some((r) => r.person) ? "What is left needs a person." : ""}</p>
           </div>
         </section>
 
@@ -150,7 +150,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
 
         <section className="wrap cs-cta" aria-labelledby="cs-cta-h">
           <h2 id="cs-cta-h" className="d">Let&apos;s look at how your company runs.</h2>
-          <a href="/#contact" className="btn btn-p mt-8"><span>Start a conversation</span></a>
+          <a href="/#contact" className="btn btn-p mt-8"><span>Book a call</span></a>
         </section>
 
         <nav className="wrap cs-more" aria-label="More work">

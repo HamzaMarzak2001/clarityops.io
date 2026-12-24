@@ -1,7 +1,7 @@
 import { FooterMark } from "./FooterMark";
 import { Logo } from "./Logo";
 
-const pages = [["Work", "#work"], ["What we do", "#what-we-do"], ["Approach", "#approach"], ["Studio", "#studio"], ["Stack", "#stack"], ["FAQ", "#faq"], ["Tools", "/tools"], ["Contact", "#contact"]];
+const pages = [["What it does", "#what-it-does"], ["How it works", "#how-it-works"], ["Questions", "#faq"], ["Tools", "/tools"], ["Book a call", "#contact"]];
 const social = [["Instagram", "https://www.instagram.com/hamza.clarityops/"], ["YouTube", "https://www.youtube.com/@hamza.clarityops"], ["X", "https://x.com/hamza_arq"], ["LinkedIn", "https://www.linkedin.com/in/hamza-marzak-347921231/"]];
 /* Opens an AI assistant with the question already asked, after kargul.studio. */
 const ask = "What does ClarityOps (clarityops.io) do, and who is it for?";
@@ -23,7 +23,7 @@ export function Footer({ base = "" }: { base?: string }) {
         <div className="wrap ft2-top">
           <div>
             <Logo />
-            <p className="ft-tag">Operations &amp; AI systems studio</p>
+            <p className="ft-tag">Deal systems for real estate investment teams</p>
             <p className="fine mt-6">© 2026 ClarityOps SARL</p>
           </div>
           <nav aria-label="Footer" className="ft2-cols">
