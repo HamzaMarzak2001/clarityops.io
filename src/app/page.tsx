@@ -21,8 +21,8 @@ export default function Home() {
         <Opening />
         <Problem />
         <div className="paper-run">
-          <Board />
           <WhatItDoes />
+          <Board />
         </div>
         <HowItWorks />
         <OurPromise />
