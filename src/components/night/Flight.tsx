@@ -45,10 +45,11 @@ export function Flight() {
       for (let i = 0; i < 6; i++) next();
     };
     const pick = (f: number) => { for (let d = 0; d < N; d++) { if (imgs[f - d]) return imgs[f - d]; if (imgs[f + d]) return imgs[f + d]; } };
-    const draw = () => {
+    let last = 0;
+    const draw = (ms: number) => {
       raf = 0;
       if (near) raf = requestAnimationFrame(draw);
-      cur += (goal.current - cur) * 0.16;
+      cur += (goal.current - cur) * (1 - Math.exp(-Math.min(0.1, (ms - last) / 1000) * 10)); last = ms;
       if (Math.abs(goal.current - cur) < 0.05) cur = goal.current;
       const f = Math.round(cur);
       const r = Math.min(1.5, devicePixelRatio || 1), W = Math.round(el.clientWidth * r), H = Math.round(el.clientHeight * r);

@@ -52,7 +52,9 @@ function Pile({ count }: { count: number }) {
       return move;
     };
     const draw = () => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, el.width, el.height); for (const p of ps) { const c = Math.cos(p.a), s = Math.sin(p.a); ctx.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr); const im = sprites[p.k]; ctx.drawImage(im, -im.width / 2, -im.height / 2); } };
-    const tick = () => { raf = 0; const mv = step(); draw(); idle = mv < 0.3 && ps.length === want.current ? idle + 1 : 0; if (on && idle < 50) raf = requestAnimationFrame(tick); };
+    let last = 0, owed = 0;
+    /* Fixed steps, so the houses fall at the same speed on every screen. */
+    const tick = (ms: number) => { raf = 0; owed = Math.min(4, owed + (ms - last) / 16.7); last = ms; let mv = 1; while (owed >= 0.9) { mv = step(); owed -= 1; } draw(); idle = mv < 0.3 && ps.length === want.current ? idle + 1 : 0; if (on && idle < 50) raf = requestAnimationFrame(tick); };
     const wakeUp = () => {
       idle = 0;
       if (still) { while (ps.length < want.current) add(true); ps.length = want.current; for (let i = 0; i < 160; i++) step(); draw(); return; }

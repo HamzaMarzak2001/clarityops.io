@@ -19,11 +19,11 @@ def passes(tag, q=82):
     d = Image.open(f"{SRC}/{tag}-depth.png").convert("RGB").resize((W // 2, H // 2)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(3)); d.save(f"{OUT}/{tag}/depth.webp", quality=80)
 def flight(tag, q=66):
     os.makedirs(f"{OUT}/flight-{tag}", exist_ok=True)
-    for p in sorted(glob.glob(f"{SRC}/{tag}/f*.png")):
-        o = f"{OUT}/flight-{tag}/{os.path.basename(p)[1:4]}.webp"
+    for p in sorted(glob.glob(f"{SRC}/{tag}/f*.png")) + sorted(glob.glob(f"{SRC}/tw-{tag}-*.png")):
+        n = p[-7:-4]; o = f"{OUT}/flight-{tag}/{n}.webp"
         if os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(p): continue
-        a = load(p); L = a.max(-1); hot = a * np.clip((L - .62) / .3, 0, 1)[..., None]
-        g = np.stack([blur(hot[..., i], 9) * .5 + blur(hot[..., i], 30) * .4 for i in range(3)], -1); Image.fromarray((np.clip(1 - (1 - a) * (1 - np.clip(g, 0, 1) * .8), 0, 1) * 255).round().astype(np.uint8)).save(o, quality=q, method=5)
+        a = load(p) ** (.86 + .26 * min(1, max(0, (int(n) - 118) / 24))); L = a.max(-1); hot = a * np.clip((L - .62) / .3, 0, 1)[..., None]
+        g = np.stack([blur(hot[..., i], 9) * .5 + blur(hot[..., i], 30) * .4 for i in range(3)], -1); Image.fromarray((np.clip(1 - (1 - a) * (1 - np.clip(g, 0, 1) * .8), 0, 1) * 255).round().astype(np.uint8)).save(o, quality=q if int(n) < 126 else 84, method=5)
 def loop(n, fps=24):
-    os.system(f"ffmpeg -y -loglevel error -framerate {fps} -i {SRC}/{n}/f%03d.png -c:v libx264 -pix_fmt yuv420p -crf 25 -preset slow -movflags +faststart -an {OUT}/{n}.mp4"); Image.open(f"{SRC}/{n}/f{ {'mail': 30, 'stamp': 26, 'months': 36}[n]:03d}.png").convert("RGB").save(f"{OUT}/{n}.webp", quality=78)
+    os.system(f"ffmpeg -y -loglevel error -framerate {fps} -i {SRC}/{n}/f%03d.png -c:v libx264 -pix_fmt yuv420p -crf 25 -preset slow -movflags +faststart -an {OUT}/{n}.mp4"); Image.open(f"{SRC}/{n}/f{ {'mail': 90, 'stamp': 26, 'months': 30}[n]:03d}.png").convert("RGB").save(f"{OUT}/{n}.webp", quality=78)
 for a in sys.argv[1:]: k, v = a.split(":"); {"passes": passes, "flight": flight, "loop": loop}[k](v)
