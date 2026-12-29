@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "ClarityOps. One place to run every deal.";
+export const alt = "ClarityOps. Every open deal has a next step.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,9 +15,10 @@ export default async function OpenGraphImage() {
       <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, width: 800, height: "100%" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`data:image/svg+xml;base64,${mark.toString("base64")}`} width={72} height={72} alt="" />
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 92, fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.04em" }}>
-          <span>One place to run</span>
-          <span>every deal.</span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 84, fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.04em" }}>
+          <span>Every open deal</span>
+          <span>has a next step.</span>
+          <span style={{ color: "#E5F202" }}>In 7 days.</span>
         </div>
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element */}

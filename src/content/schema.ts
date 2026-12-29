@@ -7,12 +7,9 @@ const sameAs = ["https://www.instagram.com/hamza.clarityops/", "https://www.yout
 
 /* What it does, worded as on the page. */
 const services: [string, string][] = [
-  ["Every deal on one board", "Each property by stage, with its contacts, notes and documents in one place."],
-  ["Checklists for every stage", "Due diligence and escrow tasks appear on their own, each with an owner and a due date."],
-  ["New deals set themselves up", "A new lead opens the deal, its Google Drive folder and its first tasks."],
-  ["Property facts filled in", "Send in the property report and AI fills in the basic facts. Your team still decides the value and the offer."],
-  ["One email each morning", "Everyone gets their own open tasks, so the day starts with a list."],
-  ["Calls on the right deal", "Calls from your dialer are logged on the deal they belong to."],
+  ["Rescue Week", "In 7 days, every open deal gets a next step, a person and a date."],
+  ["The not now list", "By day 14, up to 100 past sellers have a callback date, a person and a first message ready."],
+  ["The 30-Day Deal System", "One page shows every deal, next to the CRM the team already uses."],
 ];
 
 /* The description comes from layout.tsx so the page meta and the schema always say the same thing. FAQPage is added only when the visible FAQ is passed in. */
@@ -28,7 +25,7 @@ export function buildSchema({ description, faqs = [] }: { description: string; f
         url: site,
         logo: { "@type": "ImageObject", url: `${site}/logos/clarityops-mark-512.png`, width: 512, height: 512 },
         description,
-        slogan: "One place to run every deal.",
+        slogan: "Every open deal has a next step.",
         founder: { "@id": id("hamza-marzak") },
         knowsAbout: ["Real estate investment operations", "Deal management", "Business process automation", "Notion", "Make"],
         sameAs,

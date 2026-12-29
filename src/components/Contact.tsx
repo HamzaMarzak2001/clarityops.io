@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import { readScore } from "@/lib/score";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
 /* The booking embed loads only after the form is sent. */
@@ -48,21 +49,26 @@ export function Contact() {
     moved.current = true;
     if (step === 3) {
       /* A failed save must never stop someone booking. */
-      fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...v, slow, from: cameFrom() }), keepalive: true }).catch(() => {});
+      fetch("/api/lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...v, note: [v.note, readScore() && `5-Deal Test on the page: ${readScore()}`].filter(Boolean).join("\n\n"), slow, from: cameFrom() }), keepalive: true }).catch(() => {});
     }
     setStep((s) => Math.min(s + 1, 4));
   };
 
   /* The answers also travel with the booking, so they arrive even if saving the lead fails. */
-  const notes = [["Company", v.company], ["Team size", v.size], ["Open deals", v.deals], ["CRM", v.crm], ["Gets lost", slow.join(", ")], ["Note", v.note]].filter(([, a]) => a).map(([k, a]) => `${k}: ${a}`).join("\n");
+  const notes = [["Company", v.company], ["Team size", v.size], ["Open deals", v.deals], ["CRM", v.crm], ["Gets lost", slow.join(", ")], ["Note", v.note], ["5-Deal Test on the page", readScore()]].filter(([, a]) => a).map(([k, a]) => `${k}: ${a}`).join("\n");
   const tooSmall = v.size === sizes[0] && v.deals === open[0];
 
   return (
     <section id="contact" aria-labelledby="contact-h" className="sec">
       <div className="wrap grid12 gap-y-12">
         <div className="col-span-12 lg:col-span-6">
-          <h2 id="contact-h" className="d">Show us how a deal moves today.</h2>
-          <p className="body mt-6 text-muted">Answer a few questions, then pick a time for a 30-minute call with Hamza. We will look at where your deals get stuck and whether we can help.</p>
+          <h2 id="contact-h" className="d">Bring five open deals.</h2>
+          <p className="body mt-6 text-muted">A free 30-minute call with Hamza. We do the 5-Deal Test on your real deals.</p>
+          <ol className="call">
+            <li><b>Answer a few questions</b> about your team, then pick a time.</li>
+            <li><b>We score five of your deals</b> together, on the call.</li>
+            <li><b>You keep the results</b>, whether we work together or not.</li>
+          </ol>
         </div>
         <form noValidate className="col-span-12 lg:col-span-5 lg:col-start-8" onSubmit={next}>
           <div role="img" aria-label={`Step ${Math.min(step, 3)} of 3`} className="steps">
