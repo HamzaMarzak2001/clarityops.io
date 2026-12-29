@@ -44,7 +44,8 @@
   @keyframes card { from { opacity: 0; transform: translateY(0.5rem); } }
   @media (min-width: 1000px) and (min-aspect-ratio: 4/5) {
     .huge span:nth-child(2), .huge span:nth-child(3) { display: inline; }
-    .sky-low { grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; align-items: start; margin-top: 1.5rem; }
+    .sky-low .lead { max-width: 40em; }
+    .sky-low { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: start; margin-top: 1.5rem; }
     .sky-low > div { display: flex; flex-direction: row-reverse; align-items: center; gap: 1.25rem; }
     .sky-fine { margin: 0; max-width: 15rem; }
     .sky-count { left: var(--gx); bottom: 1rem; }
@@ -54,6 +55,7 @@
     .deal:hover .deal-card { background: rgb(6 11 12 / 0.95); }
     .deal-step { min-height: 2.4em; }
   }
+  @media (min-width: 1000px) and (max-width: 1239px) { .deal-card { padding: 0.625rem !important; } .deal-ad { font-size: 0.75rem; white-space: nowrap; } .deal-step { font-size: 0.875rem; } .deal-who { font-size: 0.8125rem; } .deal-who em { margin-left: 0.125rem; padding-inline: 0.375rem; font-size: 0.75rem; } }
   @media (max-width: 999px), (max-aspect-ratio: 4/5) {
     .sky-pic { bottom: -6.5rem; height: auto; }
     .sky-text { padding-top: 6rem; }
