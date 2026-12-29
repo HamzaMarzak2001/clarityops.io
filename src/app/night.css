@@ -119,13 +119,14 @@
   .mo .fl-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0d1617; }
   .mo .fl-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
   .mo .fl-pin::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(4 8 9 / 0.86)); pointer-events: none; }
+  .mo .fl-pin::before { content: ""; position: absolute; z-index: 1; inset: 38% 0 0; background: linear-gradient(transparent, rgb(20 14 12 / 0.3) 55%, rgb(12 9 8 / 0.6)); opacity: 0; transition: opacity 700ms; pointer-events: none; }
+  .mo .fl-pin[data-step="3"]::before { opacity: 1; }
   .mo .fl-still { display: none; }
   .mo .fl-step { position: absolute; inset: 0; z-index: 2; padding: 0; pointer-events: none; }
   .mo .fl-copy { position: absolute; left: 50%; bottom: 5.25rem; transform: translateX(-50%); display: grid; gap: 1.25rem; padding: 0; }
   .mo .fl-when, .mo .fl-words, .mo .fl-check { opacity: 0; transform: translateY(2rem); transition: opacity 350ms var(--ease-out), transform 700ms var(--ease-out); }
-  .mo .fl-step[data-on="true"] :is(.fl-when, .fl-words, .fl-check) { opacity: 1; transform: none; transition-delay: 120ms; }
+  .mo .fl-step[data-on="true"] :is(.fl-when, .fl-words), .mo .fl-pin[data-morning="true"] .fl-check { opacity: 1; transform: none; transition-delay: 120ms; }
   .mo .fl-step[data-on="true"] .fl-words { transition-delay: 220ms; }
-  .mo .fl-step[data-on="true"] .fl-check { transition-delay: 500ms; }
   .mo .fl-check { position: absolute; right: var(--gx); top: 22%; box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.3); }
   .mo .fl-days { position: absolute; z-index: 3; left: var(--gx); right: var(--gx); bottom: 1.75rem; display: flex; align-items: center; gap: 1.25rem; font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
   .fl-days span { min-width: 4rem; white-space: nowrap; }
