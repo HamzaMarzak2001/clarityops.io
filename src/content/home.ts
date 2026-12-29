@@ -10,9 +10,10 @@ export const hero = {
 
 /* Sample data only. No client's records, people or addresses. */
 export type Row = { address: string; before: [string, string, string]; after: [string, string, string] };
+/* In the order the houses stand on the street. */
 export const board: Row[] = [
-  { address: "8959 Hollis Ct", before: ["Waiting on title?", "", ""], after: ["Ask the title company for the report", "Marcus", "Today"] },
   { address: "5102 Vantage Ln", before: ["", "Dana?", ""], after: ["Send signed escrow papers", "Dana", "Today"] },
+  { address: "8959 Hollis Ct", before: ["Waiting on title?", "", ""], after: ["Ask title for the report", "Marcus", "Today"] },
   { address: "9407 Sycamore Rd", before: ["Counter offer", "Priya", ""], after: ["Reply to the counter offer", "Priya", "Tomorrow"] },
   { address: "3482 Marisol Way", before: ["", "", ""], after: ["Book the inspection", "Dana", "Thursday"] },
   { address: "4973 Halden St", before: ["Call seller back", "", ""], after: ["Call the seller back", "Luis", "Friday"] },

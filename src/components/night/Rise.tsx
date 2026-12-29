@@ -2,7 +2,7 @@
 import { type ReactNode, useEffect, useRef } from "react";
 
 /* Large type comes into focus once, when it reaches the screen. Without the motion layer it is simply there. */
-export function Blur({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function Rise({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -11,5 +11,5 @@ export function Blur({ children, className = "" }: { children: ReactNode; classN
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className={`blur-in ${className}`}>{children}</div>;
+  return <div ref={ref} className={`rise ${className}`}>{children}</div>;
 }

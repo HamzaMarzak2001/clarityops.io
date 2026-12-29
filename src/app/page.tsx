@@ -1,96 +1,61 @@
 import Image from "next/image";
 import { Contact } from "@/components/Contact";
-import { Blur } from "@/components/deal/Blur";
-import { Board } from "@/components/deal/Board";
-import { FiveQuestions } from "@/components/deal/FiveQuestions";
-import { NotNow } from "@/components/deal/NotNow";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Lift } from "@/components/Lift";
 import { Nav } from "@/components/Nav";
-import { check, count, diy, fit, founder, hero, problem, steps } from "@/content/home";
-import "./deal.css";
+import { BoardAges } from "@/components/night/BoardAges";
+import { Flight } from "@/components/night/Flight";
+import { HouseTest } from "@/components/night/HouseTest";
+import { Loop } from "@/components/night/Loop";
+import { NotNow } from "@/components/night/NotNow";
+import { Rise } from "@/components/night/Rise";
+import { Street } from "@/components/night/Street";
+import { count, diy, fit, founder, problem } from "@/content/home";
+import "./night.css";
 
-/* The offer, told by its deadlines: day 7, day 14, day 30, daily. The words live in content/home.ts. */
+const loops = ["mail", "stamp", "months"];
+
+/* One street from night to morning. Dark houses are deals with no next step. The words live in content/home.ts. */
 export default function Home() {
   return (
-    <div className="dc">
+    <div className="ns">
       <Lift />
       <Nav />
       <main>
-        <section aria-labelledby="hero-h" className="wrap hr">
-          <p className="hr-who">{hero.who}</p>
-          <h1 id="hero-h" className="huge">
-            {hero.lines.map((l) => <span key={l}>{l} </span>)}
-            <span className="lime">{hero.accent}</span>
-          </h1>
-          <div className="hr-low">
-            <p className="lead">{hero.text}</p>
+        <Street />
+
+        <section aria-labelledby="problem-h" className="pr">
+          <div className="wrap"><Rise><h2 id="problem-h" className="big">{problem.title} <span className="lime">{problem.accent}</span></h2></Rise></div>
+          <ul className="pr-row">
+            {problem.lines.map((l, i) => <li key={l}><Loop name={loops[i]} /><p>{l}</p></li>)}
+          </ul>
+          <p className="wrap lead pr-end">{problem.close}</p>
+        </section>
+
+        <HouseTest />
+        <Flight />
+
+        <div className="paper-run day">
+          <NotNow />
+
+          <section aria-labelledby="diy-h" className="wrap di">
+            <Rise><h2 id="diy-h" className="big">{diy.title} <span className="mark">{diy.accent}</span></h2></Rise>
+            <div className="di-two"><BoardAges /><p className="lead">{diy.text}</p></div>
+            <table className="dy">
+              <thead><tr><th scope="col">Today</th><th scope="col">With ClarityOps</th></tr></thead>
+              <tbody>{diy.rows.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody>
+            </table>
+          </section>
+
+          <section aria-labelledby="count-h" className="wrap ct">
             <div>
-              <div className="hr-cta">
-                <a href="#contact" className="pill pill-l">{hero.cta}</a>
-                <a href="#five-deal-test" className="pill pill-w">Try it yourself</a>
-              </div>
-              <p className="hr-fine">{hero.fine}</p>
+              <h2 id="count-h" className="mid">{count.title}</h2>
+              <p className="lead">{count.text}</p>
             </div>
-          </div>
-          <Board />
-        </section>
-
-        <section aria-labelledby="problem-h" className="dc-sec wrap">
-          <Blur><h2 id="problem-h" className="big">{problem.title} <span className="lime">{problem.accent}</span></h2></Blur>
-          <ul className="pb">{problem.lines.map((l) => <li key={l}>{l}</li>)}</ul>
-          <p className="lead pb-end">{problem.close}</p>
-        </section>
-
-        <FiveQuestions />
-
-        <section id="how-it-works" aria-labelledby="how-h" className="dc-sec">
-          <div className="wrap"><Blur><h2 id="how-h" className="big">Dates you can <span className="lime">hold us to.</span></h2></Blur></div>
-          <ol className="st">
-            {steps.map((s, i) => (
-              <li key={s.when} className="st-card" style={{ "--n": i } as React.CSSProperties}>
-                <div className="st-top">
-                  <p className="st-when">{s.when}</p>
-                  {i === steps.length - 1 && (
-                    <figure className="ck">
-                      <p className="ck-deal">{check.deal}<span>{check.why}</span></p>
-                      <blockquote>{check.message}</blockquote>
-                      <figcaption>{check.note}</figcaption>
-                    </figure>
-                  )}
-                </div>
-                <div className="st-body">
-                  <h3 className="mid">{s.title}</h3>
-                  <div>
-                    <p>{s.text}</p>
-                    <p className="st-promise">{s.promise}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="wrap st-fine">The days count from when we have your access and your list of open deals.</p>
-        </section>
-
-        <NotNow />
-
-        <section aria-labelledby="diy-h" className="dc-sec wrap">
-          <Blur><h2 id="diy-h" className="big">{diy.title} <span className="lime">{diy.accent}</span></h2></Blur>
-          <p className="lead dy-text">{diy.text}</p>
-          <table className="dy">
-            <thead><tr><th scope="col">Today</th><th scope="col">With ClarityOps</th></tr></thead>
-            <tbody>{diy.rows.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody>
-          </table>
-        </section>
-
-        <section aria-labelledby="count-h" className="dc-sec wrap ct">
-          <div>
-            <h2 id="count-h" className="mid">{count.title}</h2>
-            <p className="lead">{count.text}</p>
-          </div>
-          <ul>{count.items.map((c) => <li key={c}>{c}</li>)}</ul>
-        </section>
+            <ul>{count.items.map((c, i) => <li key={c}><span className={`ct-i ct-${i}`} aria-hidden>{Array.from({ length: 5 }, (_, k) => <i key={k} style={{ "--k": k } as React.CSSProperties} />)}</span>{c}</li>)}</ul>
+          </section>
+        </div>
 
         <section id="studio" aria-labelledby="studio-h" className="fo">
           <div className="fo-photo"><Image src="/studio/hamza-marzak.jpg" alt="Hamza Marzak in profile, in front of a lime halo." fill sizes="(min-width: 900px) 50vw, 100vw" /></div>
@@ -101,16 +66,15 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-label="Who it is for" className="dc-sec wrap fi">
-          {[fit.yes, fit.no].map((f, i) => (
-            <div key={f.title} className={i ? "fi-no" : "fi-yes"}>
-              <h2>{f.title}</h2>
-              <ul>{f.items.map((x) => <li key={x}>{x}</li>)}</ul>
-            </div>
-          ))}
-        </section>
-
-        <div className="paper-run white-run dc-end">
+        <div className="paper-run white-run day day-end">
+          <section aria-label="Who it is for" className="wrap fi">
+            {[fit.yes, fit.no].map((f, i) => (
+              <div key={f.title} className={i ? "fi-no" : "fi-yes"}>
+                <h2>{f.title}</h2>
+                <ul>{f.items.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            ))}
+          </section>
           <Faq />
           <Contact />
         </div>
