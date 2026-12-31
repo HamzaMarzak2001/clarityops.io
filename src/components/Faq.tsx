@@ -1,11 +1,11 @@
-/* Answers come from the agreed page copy. The same list feeds the search data in layout.tsx. */
+/* Answers come from the agreed offer. The same list feeds the search data in layout.tsx. */
 export const faqs: [string, string][] = [
-  ["Do we have to change our CRM?", "No. Keep it for your leads. Our system starts where the CRM stops, once a seller is interested. If you have no CRM, or one you want to leave, we talk about it on the call."],
-  ["How much of our time does it take?", "In week one we go through your open deals together. After that we build, and your team joins the live training. We need your access and your list of open deals to start."],
-  ["What does it cost?", "One fixed price for the setup, half to start and half when it is live. Then a flat monthly fee, and you can cancel any month. You hear both numbers on the first call."],
-  ["What if the team does not use it?", "Each person gets their own list every morning, so there is no board to remember to open. We train everyone live and adjust the system with your team during the 30 days."],
-  ["Does AI send messages or make decisions?", "No. The system prepares the follow-up from the facts of the deal, and a person on your team reads it and presses send. Prices, offers and legal documents stay with your team."],
-  ["Who owns it?", "You do. It runs in your own accounts, mostly Notion and Make, and you pay those subscriptions directly. If we stop working together, everything stays with you."],
+  ["Do I have to change my CRM?", "No. Keep it. Our system sits next to it and starts where the CRM stops, once a seller is interested."],
+  ["Will a robot talk to my sellers?", "No. A person on your team reads and sends every message. Nothing goes out without your OK."],
+  ["Can’t I do this with ChatGPT?", "It helps when someone asks it. This checks every deal every working day, even when nobody asks, and we fix it when something breaks."],
+  ["What do we have to do?", "One 90-minute call to go through your open deals, and one person on your team who can answer our questions within a day. We do the setup and train your team live."],
+  ["What does it cost?", "One fixed price for the setup, paid in four parts: one to start, then one on day 7, day 14 and day 30, after you have seen each result. Then a flat monthly fee, and you can cancel any month. You also pay for your own software accounts, such as Notion and Make. You hear every number before you start."],
+  ["Will I get more deals?", "We don’t promise that. We promise that the ones you already paid for don’t get forgotten."],
   ["Where are you based?", "Casablanca, Morocco. We hold calls in US hours."],
 ];
 
@@ -14,7 +14,7 @@ export function Faq() {
     <section id="faq" aria-labelledby="faq-h" className="faq">
       <div className="wrap grid12 gap-y-10">
         <div className="col-span-12 lg:col-span-4">
-                    <h2 id="faq-h" className="h3 !text-[clamp(1.75rem,2.8vw,2.5rem)]">Questions</h2>
+          <h2 id="faq-h" className="h3">Questions owners ask</h2>
         </div>
         <div className="col-span-12 lg:col-span-7 lg:col-start-6">
           {faqs.map(([q, a]) => (

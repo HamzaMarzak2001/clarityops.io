@@ -20,3 +20,9 @@ Do not deploy to the production domain without Hamza's approval. `.env.local` se
 - `node scripts/dragon-still.mjs <url>` re-renders the hero's fallback still (dev server). `scripts/dragon-review.mjs` captures the route for critique. `scripts/lag.mjs` measures frames with real wheel input in a visible window. Check every image crop by eye first.
 - Ask Hamza before building any new visual concept.
 - Grep `src/` for `TODO` and `NEXT_PUBLIC_SHOW_TODOS` before launch.
+
+## Home page (branch clarityops-walking-houses)
+
+- Every house is a deal. Stuck ones sit, sorted ones walk. Drawn live with three.js, flat colours, no image files: `src/components/walk/kit.ts` has the house, the shadows and the canvas set-up.
+- Words are in `src/content/home.ts`, including one empty `price` line. The form is `Contact.tsx`, the questions are `Faq.tsx`.
+- `/book` is the short page for ads: form, then calendar.

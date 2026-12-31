@@ -1,7 +1,7 @@
 import { FooterMark } from "./FooterMark";
 import { Logo } from "./Logo";
 
-const pages = [["How it works", "#how-it-works"], ["The 5-Deal Test", "#five-deal-test"], ["Questions", "#faq"], ["Tools", "/tools"], ["Book a call", "#contact"]];
+const pages = [["How it works", "#how-it-works"], ["What changes", "#what-changes"], ["Questions", "#faq"], ["Tools", "/tools"], ["Book a call", "#contact"]];
 const social = [["Instagram", "https://www.instagram.com/hamza.clarityops/"], ["YouTube", "https://www.youtube.com/@hamza.clarityops"], ["X", "https://x.com/hamza_arq"], ["LinkedIn", "https://www.linkedin.com/in/hamza-marzak-347921231/"]];
 /* Opens an AI assistant with the question already asked, after kargul.studio. */
 const ask = "What does ClarityOps (clarityops.io) do, and who is it for?";

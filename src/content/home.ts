@@ -1,86 +1,68 @@
-/* Every word on the home page except the form and the questions. Kept in one place so they are easy to change. */
+/* Every word on the home page except the form (Contact.tsx) and the questions (Faq.tsx).
+   Source: the client version of the offer in Notion, 31 December 2026. Change the offer here. */
+
+/* The price is not on the page. To show it, fill this in, for example "$2,000 to set up, then $500 a month." */
+export const price = "";
+
 export const hero = {
-  who: "For US teams that buy houses off-market",
-  lines: ["Every open deal", "has a next step."],
-  accent: "In 7 days.",
-  text: "We go through every deal your team has open and give each one a next step, a person and a date. Not happy after the first week? You get your deposit back.",
+  title: ["No seller forgotten.", "No deal stuck."],
+  text: "For US companies that buy houses directly from owners. We make sure somebody follows up on every open deal and every seller you promised to call back.",
   cta: "Book the 5-Deal Test",
-  fine: "Free 30-minute call on your real deals. You keep the results.",
+  fine: "Free 30-minute call. You don’t need to know anything about AI.",
+  tags: [["Next step", "Call the title company"], ["Person", "Marcus"], ["Date", "Thursday"]],
 };
 
-/* Sample data only. No client's records, people or addresses. */
-export type Row = { address: string; before: [string, string, string]; after: [string, string, string] };
-/* In the order the houses stand on the street. */
-export const board: Row[] = [
-  { address: "5102 Vantage Ln", before: ["", "Dana?", ""], after: ["Send signed escrow papers", "Dana", "Today"] },
-  { address: "8959 Hollis Ct", before: ["Waiting on title?", "", ""], after: ["Ask title for the report", "Marcus", "Today"] },
-  { address: "9407 Sycamore Rd", before: ["Counter offer", "Priya", ""], after: ["Reply to the counter offer", "Priya", "Tomorrow"] },
-  { address: "3482 Marisol Way", before: ["", "", ""], after: ["Book the inspection", "Dana", "Thursday"] },
-  { address: "4973 Halden St", before: ["Call seller back", "", ""], after: ["Call the seller back", "Luis", "Friday"] },
-];
-
-export const problem = {
-  title: "Your CRM holds the leads.",
-  accent: "Who runs the deals?",
-  lines: ["The title report is in someone’s inbox.", "The same document gets ordered twice.", "A seller says “call me in March” and nobody does."],
-  close: "So you keep asking, and your team keeps looking.",
-};
-
-export const test = {
-  title: "Pick one open deal. Answer without asking anyone.",
-  questions: ["What is the next step?", "Who is doing it?", "By what date?", "Where is the latest document?", "Who spoke to the seller last?"],
-  yes: "I know",
-  no: "I’d have to ask",
-};
-
-export const steps = [
-  { when: "Day 7", title: "Every open deal has a next step.", text: "We call it Rescue Week. We go through every open deal with you. Each one gets a next step, a person and a date, and you get a list of what was stuck.", promise: "Not happy after week one? You get your deposit back." },
-  { when: "Day 14", title: "Your “not now” sellers have a callback date.", text: "You already paid for those leads. We put up to 100 of them in order, each with a date, a person and a first message ready.", promise: "Nothing goes out without your OK." },
-  { when: "Day 30", title: "The full system is running.", text: "One page shows every deal. New deals set up their own folder and first tasks, and calls land on the right deal. It sits next to the CRM you already use, and we train your team live.", promise: "Not running by day 30? We keep working at no extra cost, and your monthly fee does not start." },
-  { when: "Daily", title: "Every stuck deal is on one list.", text: "The Daily Deal Check finds what is late or has gone quiet and prepares the message to get it moving. Your team reads it and presses send.", promise: "Cancel any month. Everything stays in your accounts." },
-];
-
-/* Sample data only. */
-export const check = {
-  deal: "8959 Hollis Ct",
-  why: "Title company quiet for 6 days",
-  message: "Hi, could you send the title report for 8959 Hollis Ct, or tell me when to expect it? Thank you, Marcus",
-  note: "Shown with sample data.",
-};
-
-export const calc = {
-  title: "How much did your “not now” sellers cost you?",
-  text: "They answered once, the timing was wrong, and nobody called again. You paid for every one of them.",
-  result: "already spent on sellers who said “not now”",
-  fine: "This is your own count times your own lead cost. It is not a forecast of what calling them back will bring.",
-};
-
-export const diy = {
-  title: "AI can build you a board this afternoon.",
-  accent: "It won’t run your deals.",
-  text: "Build one, it will look great. Then the title company goes quiet for six days, and the board just sits there. Noticing, chasing and fixing it when it breaks is the part we do.",
+export const change = {
+  title: "What changes for you",
+  before: "Today",
+  after: "With us",
   rows: [
-    ["You ask the team where a deal stands", "You open one page and see it"],
-    ["The title company goes quiet and you find out days later", "It goes on the list, with the follow-up ready to send"],
-    ["Tasks are assigned once and forgotten", "Each person gets their own list every morning"],
-    ["Someone makes the folder and types in the property facts", "A new deal sets itself up"],
+    ["You ask the team where a deal stands.", "You open one page and see it."],
+    ["The title company goes quiet. You find out days later.", "It is on the list the next morning, with a follow-up ready."],
+    ["A seller says “call me in the spring” and nobody does.", "The callback has a date and a person."],
+    ["You give out a task once and it is forgotten.", "Your team gets one short list every morning."],
   ],
 };
 
-export const count = {
-  title: "We count it, so you can check us.",
-  text: "On day 1, day 7, day 30, and every month after.",
-  items: ["Open deals with a next step, a person and a date", "Seller callbacks that were missed", "Deals that have not moved for five days"],
+export const steps = [
+  { when: "Day 7", title: "Every open deal is sorted.", text: "Each one has a next step, a person and a date. We go through them with you on one 90-minute call." },
+  { when: "Day 14", title: "Your “not now” sellers are back on the list.", text: "Up to 100 sellers who told you “not now” have a callback date, a person and a first message ready." },
+  { when: "Day 30", title: "The full system is running.", text: "It sits next to the CRM you already use, and your team is trained. We do the setup." },
+  { when: "Every morning", title: "Anything late or quiet gets found.", text: "The follow-up is ready. Your team reads it, changes it if they want, and presses send." },
+];
+
+/* Sample data only. No client's records, people or addresses. */
+export const check = {
+  title: "Your team gets one short list.",
+  text: "Which deals need someone today, why, and a message that is ready to send. Try it.",
+  note: "An example with sample data. Nothing goes out without your OK.",
+  deals: [
+    { address: "8959 Hollis Ct", why: "Title company quiet for 6 days", who: "Marcus", to: "Title company", message: "Hi, could you send the title report for 8959 Hollis Ct, or tell me when to expect it? Thank you, Marcus" },
+    { address: "4973 Halden St", why: "Seller callback was due yesterday", who: "Luis", to: "Seller", message: "Hi, you asked me to check back this week about 4973 Halden St. Is today a good time for a quick call? Luis" },
+    { address: "3482 Marisol Way", why: "Inspection has no date", who: "Dana", to: "Inspector", message: "Hi, what is the first day you could inspect 3482 Marisol Way? Thank you, Dana" },
+  ],
 };
 
-export const fit = {
-  yes: { title: "This is for you if", items: ["You buy houses off-market in the US", "You are 3 to 15 people", "You already pay for leads and have several deals open"] },
-  no: { title: "It is not if", items: ["You work alone or are looking for your first deals", "You want someone to find leads, text or cold call", "You want a template"] },
+export const proof = {
+  title: "The risk is ours.",
+  promises: [
+    ["Not happy on day 7?", "You get your first payment back and we stop there."],
+    ["Not running by day 30?", "We keep working at no extra cost, and the monthly fee does not start."],
+    ["Want to stop after any step?", "Stop. You keep what is done and owe nothing more."],
+    ["Want to leave later?", "Cancel any month. Everything stays in your accounts."],
+  ],
+  countTitle: "And you can check us. We count three things on day 1, day 7, day 30 and every month:",
+  counts: ["Open deals with a next step, a person and a date", "Seller callbacks that were missed", "Deals that have not moved for five days"],
 };
 
 export const founder = {
-  title: "I lead every setup myself.",
-  accent: "So I take two new teams a month.",
-  text: "I’m Hamza Marzak, founder of ClarityOps. I built the first version for an investment team in Los Angeles. They already paid for a CRM and still lost track of the work after the lead came in.",
-  offer: "The first two teams pay a lower setup price. In return, we publish the results with your name.",
+  title: "I’m Hamza. I lead every setup myself.",
+  text: "I built the first version for an investment team in Los Angeles. They already paid for a CRM and still lost track of the work after the lead came in. I take two new companies a month.",
+  not: "This is not for you if you work alone, are looking for your first deals, or want someone to find leads, cold text or cold call.",
+};
+
+export const book = {
+  title: "Start with five deals.",
+  text: "A free 30-minute call with Hamza. We take five of your real deals and ask five questions about each.",
+  points: [["Answer a few questions", "about your company. It takes a minute."], ["Pick a time", "for the call."], ["Keep the results", "either way."]],
 };

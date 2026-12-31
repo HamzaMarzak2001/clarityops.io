@@ -6,12 +6,12 @@ import { faqs } from "@/components/Faq";
 import { buildSchema, toJsonLd } from "@/content/schema";
 import "./globals.css";
 
-const sora = Sora({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-sora", display: "swap" });
+const sora = Sora({ subsets: ["latin"], weight: ["300", "400", "500", "600", "800"], variable: "--font-sora", display: "swap" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains", display: "swap" });
 const fraunces = Fraunces({ subsets: ["latin"], weight: "500", style: "italic", variable: "--font-fraunces", display: "swap" });
 
-const title = "ClarityOps · Deal systems for real estate investment teams";
-const description = "In 7 days, every deal your team has open gets a next step, a person and a date. For US teams that buy houses off-market. Start with a free 5-Deal Test.";
+const title = "ClarityOps · No seller forgotten. No deal stuck.";
+const description = "No seller forgotten. No deal stuck. For US companies that buy houses directly from owners. In 7 days, every open deal has a next step, a person and a date.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://clarityops.io"),
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#bff03c", colorScheme: "light" };
 
 /* The motion layer turns on before first paint. Without JS, or with reduced motion, the page is its finished static self. */
 const motionGate = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')`;

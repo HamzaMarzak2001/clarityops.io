@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 
 const links = [
   { href: "#how-it-works", label: "How it works" },
-  { href: "#five-deal-test", label: "The 5-Deal Test" },
+  { href: "#what-changes", label: "What changes" },
   { href: "#faq", label: "Questions" },
 ];
 /* Section links lead back to the home page from other pages; page links like /tools are used as they are. */

@@ -7,9 +7,9 @@ const sameAs = ["https://www.instagram.com/hamza.clarityops/", "https://www.yout
 
 /* What it does, worded as on the page. */
 const services: [string, string][] = [
-  ["Rescue Week", "In 7 days, every open deal gets a next step, a person and a date."],
+  ["Rescue Week", "By day 7, every open deal has a next step, a person and a date."],
   ["The not now list", "By day 14, up to 100 past sellers have a callback date, a person and a first message ready."],
-  ["The 30-Day Deal System", "One page shows every deal, next to the CRM the team already uses."],
+  ["The 30-Day Deal System", "By day 30, the full system runs next to the CRM the team already uses, and the team is trained."],
 ];
 
 /* The description comes from layout.tsx so the page meta and the schema always say the same thing. FAQPage is added only when the visible FAQ is passed in. */
@@ -25,7 +25,7 @@ export function buildSchema({ description, faqs = [] }: { description: string; f
         url: site,
         logo: { "@type": "ImageObject", url: `${site}/logos/clarityops-mark-512.png`, width: 512, height: 512 },
         description,
-        slogan: "Every open deal has a next step.",
+        slogan: "No seller forgotten. No deal stuck.",
         founder: { "@id": id("hamza-marzak") },
         knowsAbout: ["Real estate investment operations", "Deal management", "Business process automation", "Notion", "Make"],
         sameAs,
