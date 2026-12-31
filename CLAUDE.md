@@ -25,6 +25,6 @@ Do not deploy to the production domain without Hamza's approval. `.env.local` se
 
 - Serious and calm: white, real photos, one green (buttons and small marks only). Hamza rejected dark, blurred, cartoon and gimmick versions.
 - Words are in `src/content/home.ts`, including one empty `price` line. The form is `Contact.tsx`, the questions are `Faq.tsx`, styles are `src/app/home.css`.
-- `List.tsx` is the daily deal list on sample data. Keep the sample label.
+- `Leads.tsx` is the before and after in the opening, on sample data. Keep the sample label. It is the page's only movement.
 - Photos in `public/photos` are free Unsplash photos of strangers. Never present them as clients or staff. Sources on images.unsplash.com: visit = photo-1793586938427-e8e37441c962, phone = photo-1790596685124-0aa23fef5036, porch = photo-1731341711732-f5a9a79856cb.
 - `/book` is the short page for ads: form, then calendar.

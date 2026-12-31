@@ -30,14 +30,15 @@ export const steps = [
   { when: "Every morning", title: "Anything late or quiet gets found.", text: "The follow-up is ready. Your team reads it, changes it if they want, and presses send." },
 ];
 
-/* Sample data only. No client's records, people or addresses. */
-export const check = {
-  title: "Your team gets one short list.",
-  note: "An example with sample data. Nothing goes out without your OK.",
-  deals: [
-    { address: "8959 Hollis Ct", why: "Title company quiet for 6 days", who: "Marcus", to: "Title company", message: "Hi, could you send the title report for 8959 Hollis Ct, or tell me when to expect it? Thank you, Marcus" },
-    { address: "4973 Halden St", why: "Seller callback was due yesterday", who: "Luis", to: "Seller", message: "Hi, you asked me to check back this week about 4973 Halden St. Is today a good time for a quick call? Luis" },
-    { address: "3482 Marisol Way", why: "Inspection has no date", who: "Dana", to: "Inspector", message: "Hi, what is the first day you could inspect 3482 Marisol Way? Thank you, Dana" },
+/* The opening picture. Sample data only: no client's records, people or addresses. */
+export const leads = {
+  before: "Today",
+  after: "With us, one short list",
+  note: "Example with sample data",
+  rows: [
+    { from: "Seller on Halden St, 4:52 PM", deal: "4973 Halden St", step: "Call the seller back", who: "Luis", when: "Monday" },
+    { from: "“Call me after the holidays.”", deal: "8959 Hollis Ct", step: "Call, as promised", who: "Marcus", when: "Tuesday" },
+    { from: "3482 Marisol | wants offer | ???", deal: "3482 Marisol Way", step: "Send the offer", who: "Dana", when: "Thursday" },
   ],
 };
 

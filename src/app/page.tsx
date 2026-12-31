@@ -4,11 +4,11 @@ import { Faq } from "@/components/Faq";
 import { Lift } from "@/components/Lift";
 import { Bar } from "@/components/home/Bar";
 import { End } from "@/components/home/End";
-import { List } from "@/components/home/List";
+import { Leads } from "@/components/home/Leads";
 import { change, founder, hero, price, proof, steps } from "@/content/home";
 import "./home.css";
 
-/* A serious page: real photos, the daily list, plain words. The words live in content/home.ts. */
+/* A serious page: real photos, scattered leads turned into one list, plain words. The words live in content/home.ts. */
 export default function Home() {
   return (
     <div className="hm">
@@ -23,7 +23,7 @@ export default function Home() {
             <small>{hero.fine}</small>
           </div>
           <div className="hero-pic"><Image src="/photos/visit.jpg" alt="A man with a tablet standing outside a house." fill priority quality={85} sizes="(min-width: 900px) 76vw, 125vw" /></div>
-          <List />
+          <Leads />
         </div>
 
         <section id="what-changes" aria-labelledby="change-h" className="change inner">
