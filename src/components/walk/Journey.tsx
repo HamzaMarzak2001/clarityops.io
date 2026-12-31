@@ -48,7 +48,7 @@ export function Journey() {
         read(); const to = place(p), before = cam; cam += (to - cam) * Math.min(1, dt * 9); if (Math.abs(to - cam) < 0.0005) cam = to;
         const speed = dt ? ((cam - before) * W) / dt : 0; push += (speed - push) * Math.min(1, dt * 8);
         const c = st.camera; c.position.set(base.x + cam * W, base.y, base.z); c.lookAt(cam * W, wide ? 1.7 : 1.4, -0.6);
-        const idx = Math.abs(cam - Math.round(cam)) > 0.16 ? -1 : Math.round(cam); if (idx !== shown) { shown = idx; setAt(idx); }
+        const idx = Math.abs(cam - Math.round(cam)) > 0.04 ? -1 : Math.round(cam); if (idx !== shown) { shown = idx; setAt(idx); }
 
         lead.rise = Math.max(lead.rise, 0.9); lead.goal = 1; lead.flagUp = 1; lead.pace = clamp(push / 7, -1.8, 1.8);
         lead.position.set(cam * W + (wide ? 0.4 : 0), 0, 4.2); lead.visible = Math.abs(cam - Math.round(cam)) > 0.13; lead.rotation.y = 1.15;
