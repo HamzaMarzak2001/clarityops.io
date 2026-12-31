@@ -8,7 +8,7 @@ const mounts = products.flatMap((p) => (p.mount ? [p.mount] : []));
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 85] },
   async rewrites() {
     return mounts.flatMap(({ path, origin }) => [
       { source: path, destination: `${origin}/` },

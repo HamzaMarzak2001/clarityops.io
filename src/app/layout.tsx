@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-export const viewport: Viewport = { themeColor: "#bff03c", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 /* The motion layer turns on before first paint. Without JS, or with reduced motion, the page is its finished static self. */
 const motionGate = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')`;

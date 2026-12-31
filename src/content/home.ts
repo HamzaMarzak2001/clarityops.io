@@ -9,7 +9,6 @@ export const hero = {
   text: "For US companies that buy houses directly from owners. We make sure somebody follows up on every open deal and every seller you promised to call back.",
   cta: "Book the 5-Deal Test",
   fine: "Free 30-minute call. You don’t need to know anything about AI.",
-  tags: [["Next step", "Call the title company"], ["Person", "Marcus"], ["Date", "Thursday"]],
 };
 
 export const change = {
@@ -34,7 +33,6 @@ export const steps = [
 /* Sample data only. No client's records, people or addresses. */
 export const check = {
   title: "Your team gets one short list.",
-  text: "Which deals need someone today, why, and a message that is ready to send. Try it.",
   note: "An example with sample data. Nothing goes out without your OK.",
   deals: [
     { address: "8959 Hollis Ct", why: "Title company quiet for 6 days", who: "Marcus", to: "Title company", message: "Hi, could you send the title report for 8959 Hollis Ct, or tell me when to expect it? Thank you, Marcus" },

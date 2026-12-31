@@ -21,8 +21,10 @@ Do not deploy to the production domain without Hamza's approval. `.env.local` se
 - Ask Hamza before building any new visual concept.
 - Grep `src/` for `TODO` and `NEXT_PUBLIC_SHOW_TODOS` before launch.
 
-## Home page (branch clarityops-walking-houses)
+## Home page (branch clarityops-photo-home)
 
-- Every house is a deal. Stuck ones sit, sorted ones walk. Drawn live with three.js, flat colours, no image files: `src/components/walk/kit.ts` has the house, the shadows and the canvas set-up.
-- Words are in `src/content/home.ts`, including one empty `price` line. The form is `Contact.tsx`, the questions are `Faq.tsx`.
+- Serious and calm: white, real photos, one green (buttons and small marks only). Hamza rejected dark, blurred, cartoon and gimmick versions.
+- Words are in `src/content/home.ts`, including one empty `price` line. The form is `Contact.tsx`, the questions are `Faq.tsx`, styles are `src/app/home.css`.
+- `List.tsx` is the daily deal list on sample data. Keep the sample label.
+- Photos in `public/photos` are free Unsplash photos of strangers. Never present them as clients or staff. Sources on images.unsplash.com: visit = photo-1793586938427-e8e37441c962, phone = photo-1790596685124-0aa23fef5036, porch = photo-1731341711732-f5a9a79856cb.
 - `/book` is the short page for ads: form, then calendar.
