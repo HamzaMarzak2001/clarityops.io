@@ -21,16 +21,13 @@ Do not deploy to the production domain without Hamza's approval. `.env.local` se
 - Ask Hamza before building any new visual concept.
 - Grep `src/` for `TODO` and `NEXT_PUBLIC_SHOW_TODOS` before launch.
 
-## Home page (branch clarityops-photo-home)
+## Home page (branch clarityops-ink-house)
 
-- Serious and calm: white, real photos, one green (buttons and small marks only). Hamza rejected dark, blurred, cartoon and gimmick versions.
-- Words are in `src/content/home.ts`, including one empty `price` line. The form is `Contact.tsx`, the questions are `Faq.tsx`, styles are `src/app/home.css`.
-- `Leads.tsx` is the before and after in the opening, on sample data. Keep the sample label. It is the page's only movement.
-- Photos in `public/photos` are free Unsplash photos of strangers. Never present them as clients or staff. Sources on images.unsplash.com: visit = photo-1793586938427-e8e37441c962, phone = photo-1790596685124-0aa23fef5036, porch = photo-1731341711732-f5a9a79856cb.
-- `/book` is the short page for ads: form, then calendar.
-
-## Opening screen (branch clarityops-ink-house)
-
-- `/` holds only the opening until Hamza approves it: `src/app/page.tsx`, `src/app/opening.css`, `src/components/house/House.tsx`. The form, questions and sections from `clarityops-photo-home` are still in `src/` for the page that follows.
-- One photo, twice: left of the line it is an ink drawing, right of it the photo. Both come from images.unsplash.com photo-1763326922008-c1fd0766e156 (free Unsplash license). No AI image tools.
-- To redraw: save the full-size photo as `full-1763326922008.jpg` in an empty folder, run `scripts/house/matte.py` there, then `scripts/house/pen.py <repo>/public/house`. Needs opencv-python-headless, scipy, numba and pillow.
+- Hamza likes this style: warm paper, ink drawings, one real house. Thin grey is how it goes today, bold ink is how it goes with us. No green backgrounds, no cards in threes, no other big animations.
+- `/` is `src/app/page.tsx`, `/book` is the short page for ads, both styled by `src/app/paper.css`. Words are in `src/content/home.ts`, including one empty `price` line. The form is `Contact.tsx`, the questions are `Faq.tsx`.
+- The opening: `src/components/house/House.tsx` and `dots.ts` (WebGL2). The house gathers from fine dots, and breaks into them under the cursor or finger. Without WebGL or with reduced motion it is a still picture.
+- `src/components/paper/Stages.tsx`: one house gets finished while you read, from lines (day 7) to ink (day 14) to real (day 30).
+- The list under "Every morning" is sample data. Keep the label.
+- No AI image tools and nothing from Meta, tracking included.
+- Drawings are made in code from free Unsplash photos (images.unsplash.com): house 1763326922008-c1fd0766e156, phone 1556474560-501713f158a7, stages 1787094468864-c12ea3b491a6, street 1629558010050-7dcdac8ce7ab, 1773427657182-4776c4f5b363, 1792716543476-0758eee6f6b8, 1715886936104-33c737f33438, 1783114481815-f3b64b1aa2c0. They are strangers' houses: never present them as clients'.
+- To redraw the opening house: save the full-size photo as `full-1763326922008.jpg` in an empty folder, run `scripts/house/matte.py` there, then `scripts/house/pen.py <repo>/public/house`. The others: `scripts/house/scenes.py <photo folder> <repo>/public/house [phone|stages|street]`. Needs opencv-python-headless, scipy, numba and pillow.

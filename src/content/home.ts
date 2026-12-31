@@ -6,17 +6,11 @@ export const price = "";
 
 export const hero = {
   title: ["No seller forgotten.", "No deal stuck."],
-  text: "For US companies that buy houses directly from owners. We make sure somebody follows up on every open deal and every seller you promised to call back.",
   who: "For US companies that buy houses directly from owners.",
   what: "We make sure somebody follows up on every open deal and every seller you promised to call back.",
   cta: "Book the 5-Deal Test",
-  fine: "Free 30-minute call. You don’t need to know anything about AI.",
-};
-
-/* The two notes on the opening picture. Both lines are from the table below. */
-export const split = {
-  before: ["Today", "A seller says “call me in the spring” and nobody does."],
-  after: ["With us", "The callback has a date and a person."],
+  fine: "Free 30-minute call.",
+  ai: "You don’t need to know anything about AI.",
 };
 
 export const change = {
@@ -38,15 +32,14 @@ export const steps = [
   { when: "Every morning", title: "Anything late or quiet gets found.", text: "The follow-up is ready. Your team reads it, changes it if they want, and presses send." },
 ];
 
-/* The opening picture. Sample data only: no client's records, people or addresses. */
-export const leads = {
-  before: "Today",
-  after: "With us, one short list",
+/* The list a team opens every morning. Sample data only: no client's records, people or addresses. */
+export const list = {
   note: "Example with sample data",
+  heads: ["Deal", "Next step", "Person", "Date"],
   rows: [
-    { from: "Seller on Halden St, 4:52 PM", deal: "4973 Halden St", step: "Call the seller back", who: "Luis", when: "Monday" },
-    { from: "“Call me after the holidays.”", deal: "8959 Hollis Ct", step: "Call, as promised", who: "Marcus", when: "Tuesday" },
-    { from: "3482 Marisol | wants offer | ???", deal: "3482 Marisol Way", step: "Send the offer", who: "Dana", when: "Thursday" },
+    ["4973 Halden St", "Call the seller back", "Luis", "Monday"],
+    ["8959 Hollis Ct", "Call, as promised", "Marcus", "Tuesday"],
+    ["3482 Marisol Way", "Send the offer", "Dana", "Thursday"],
   ],
 };
 
@@ -54,6 +47,7 @@ export const proof = {
   title: "The risk is ours.",
   promises: [
     ["Not happy on day 7?", "You get your first payment back and we stop there."],
+    ["Not ready on time?", "You don’t pay the next part until it is."],
     ["Not running by day 30?", "We keep working at no extra cost, and the monthly fee does not start."],
     ["Want to stop after any step?", "Stop. You keep what is done and owe nothing more."],
     ["Want to leave later?", "Cancel any month. Everything stays in your accounts."],
