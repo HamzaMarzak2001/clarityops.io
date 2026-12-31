@@ -121,7 +121,7 @@ def warp(z,amt,seed):
     u=fbm(260,seed,4)*amt;v=fbm(260,seed+1,4)*amt
     return cv2.remap(z,(np.tile(np.arange(w,dtype=np.float32),(h,1))+u).astype(np.float32),(np.tile(np.arange(h,dtype=np.float32)[:,None],(1,w))+v).astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 cl=warp(fbm(330,3,7),60,40); fine=fbm(60,8,5); gr=fbm(14,77,4)
-left=np.where(X>250,60,60+75*s01(Y,300,520)-20*s01(Y,560,760)).astype(np.float32); base=1082-np.maximum(0,X-640)*.052
+left=60+75*s01(Y,300,520)-20*s01(Y,560,760); left=left-70*s01(X,170,330);base=1082-np.maximum(0,X-640)*.052
 sd=np.minimum.reduce([(X-left)/150,(1475-X)/150,(base-Y)/75+np.minimum(0,(np.minimum(X-190,1400-X))/140),(Y+80)/90]);sd=np.minimum(sd,1.6)
 keep=s01(sd+cl*.20+fine*.10+gr*.07,.22,.74)
 keep=np.maximum(keep,hm*s01(980-Y,0,60)*s01(X,250,330))
@@ -161,9 +161,3 @@ for n,c,A in(('ink',col,Ai),('home',cp,Ap)):
         r=cv2.resize(im,(W_,round(W_*h/w)),interpolation=cv2.INTER_AREA);A_=r[...,3:];rgb=np.clip(r[...,:3]/np.maximum(A_,1e-3),0,1)[...,::-1]
         rgb=np.where(A_<.004,.88,rgb)
         Image.fromarray((np.dstack([rgb,A_])*255+.5).astype(np.uint8)).save(f'{O}/{n}-{W_}.avif',quality=(50 if n=='ink' else 58)+(5 if W_<2000 else 0),speed=5)
-# torn seam: transparent on the left, solid on the right
-sw,sh=240,1600;r=np.random.default_rng(5);z=np.zeros((sh,sw),np.float32);am=1
-for i in range(6):
-    z+=am*cv2.resize(r.random((8*2**i+2,2+2**i)).astype(np.float32),(sw,sh),interpolation=cv2.INTER_CUBIC);am*=.62
-z=(z-z.mean())/z.std();xx=np.linspace(-1,1,sw)[None];m=s01(xx+z*.22,-.14,.14);m[:,:2]=0;m[:,-6:]=1
-Image.fromarray(np.dstack([np.zeros((sh,sw,3),np.uint8),(m*255).astype(np.uint8)])).save(f'{O}/seam.webp',lossless=True)

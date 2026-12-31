@@ -27,37 +27,18 @@
 .op .go { display: inline-flex; align-items: center; min-height: 3.5rem; padding: 0 1.75rem; border-radius: 99px; background: #1d1713; color: #fbf7f0; font-weight: 500; font-size: 1.125rem; letter-spacing: -.015em; white-space: nowrap; transition: background-color .15s; }
 .op .go:hover { background: #3a2e25; }
 .op .say small { display: inline-block; margin-left: 1.125rem; font-size: 1rem; color: var(--soft); }
-.op a:focus-visible, .op input:focus-visible ~ .grip { outline: 2px solid var(--ink); outline-offset: 3px; }
+.op a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-.op .house { position: absolute; container-type: inline-size; right: -1vw; bottom: 3svh; width: min(66vw, 117svh); aspect-ratio: 2600 / 1884; }
+.op .house { position: absolute; right: -1vw; bottom: 4svh; width: min(66vw, 118svh); touch-action: pan-y; aspect-ratio: 2600 / 1884; }
 .op .house img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
-.op .left { position: absolute; inset: 0; clip-path: inset(0 calc(100cqw - (var(--x) + 3) * 1cqw) 0 0); }
-.op .real {
-  -webkit-mask: url(/house/seam.webp) no-repeat calc(var(--x) * 1cqw - 4.5cqw) 0 / 9cqw 100%, linear-gradient(#000 0 0) no-repeat calc(var(--x) * 1cqw + 4.4cqw) 0 / 120cqw 100%;
-  mask: url(/house/seam.webp) no-repeat calc(var(--x) * 1cqw - 4.5cqw) 0 / 9cqw 100%, linear-gradient(#000 0 0) no-repeat calc(var(--x) * 1cqw + 4.4cqw) 0 / 120cqw 100%;
-}
-.op .line { position: absolute; left: calc(var(--x) * 1cqw); top: 24%; bottom: -1%; width: 1px; background: linear-gradient(transparent, rgb(36 28 22 / .55) 22%, rgb(36 28 22 / .55)); }
-.op .grip { position: absolute; z-index: 2; left: calc(var(--x) * 1cqw); top: 92.5%; width: 3.25rem; height: 3.25rem; translate: -50% -50%; display: grid; place-items: center; border-radius: 50%; background: #1d1713; color: #fbf7f0; cursor: ew-resize; touch-action: pan-y; }
-.op .grip::after { content: ""; position: absolute; inset: -.75rem; border-radius: 50%; }
-.op .house input { position: absolute; bottom: 0; left: 0; width: 100%; opacity: 0; pointer-events: none; }
-.op .notes { position: absolute; inset: 0; pointer-events: none; font-size: 1.0625rem; line-height: 1.35; }
-.op .notes div { position: absolute; width: 13.25rem; padding-left: .875rem; }
-.op .notes div::before { content: ""; position: absolute; left: 0; top: .35em; width: 1px; background: rgb(36 28 22 / .5); }
-.op .notes dt { font-weight: 500; }
-.op .notes dd { color: #5f5348; }
-.op .was { left: -2%; top: -3%; opacity: clamp(0, (var(--x) - 14) / 12, 1); }
-.op .was::before { height: 100%; }
-.op .now { left: 62%; top: -3%; opacity: clamp(0, (92 - var(--x)) / 10, 1); }
-.op .now::before { height: 100%; }
+.op .ink { -webkit-mask: linear-gradient(90deg, #000 54%, transparent 62%); mask: linear-gradient(90deg, #000 54%, transparent 62%); }
+.op .real { -webkit-mask: linear-gradient(90deg, transparent 47%, #000 58%); mask: linear-gradient(90deg, transparent 47%, #000 58%); }
+.op .house canvas { position: absolute; max-width: none; pointer-events: none; }
+.op .house.live img { visibility: hidden; }
+/* Hold the picture until the dots gather. The delay shows it anyway if the script never runs. */
+.mo .op .house:not(.live, .still) img { opacity: 0; animation: op-show .01s 5s forwards; }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Hold the picture until the movement starts. The delay shows it anyway if the script never runs. */
-  .mo .op .house:not(.on) :is(img, .line, .grip, .now) { opacity: 0; animation: op-show .01s 5s forwards; }
-  .op .house.on .ink {
-    -webkit-mask: url(/house/seam.webp) no-repeat calc(var(--i) * -1cqw + 100cqw - 4.5cqw) 0 / 9cqw 100%, linear-gradient(#000 0 0) no-repeat calc(var(--i) * -1cqw + 104.4cqw) 0 / 120cqw 100%;
-    mask: url(/house/seam.webp) no-repeat calc(var(--i) * -1cqw + 100cqw - 4.5cqw) 0 / 9cqw 100%, linear-gradient(#000 0 0) no-repeat calc(var(--i) * -1cqw + 104.4cqw) 0 / 120cqw 100%;
-  }
-}
+@media (max-width: 1279px) { .op .say small { display: block; margin: .75rem 0 0; } }
 @media (max-width: 899px) {
   .op { font-size: 1.125rem; }
   .op header { top: .75rem; left: .75rem; right: .75rem; translate: none; justify-content: space-between; gap: 1rem; }
@@ -69,8 +50,5 @@
   .op .go { min-height: 3.375rem; }
   .op .say small { display: block; margin: .625rem 0 0; }
   .op .house { position: relative; right: auto; bottom: auto; width: 116vw; margin: 1rem 0 0 -11vw; }
-  .op .notes { inset: auto; top: 100%; left: 11cqw; width: 100vw; padding: 1.5rem 1.25rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .op .notes div { position: relative; inset: auto; width: auto; opacity: 1; }
-  .op main::after { content: ""; height: 9.5rem; }
 }
 @keyframes op-show { to { opacity: 1; } }
