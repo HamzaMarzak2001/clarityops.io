@@ -7,8 +7,16 @@ export const price = "";
 export const hero = {
   title: ["No seller forgotten.", "No deal stuck."],
   text: "For US companies that buy houses directly from owners. We make sure somebody follows up on every open deal and every seller you promised to call back.",
+  who: "For US companies that buy houses directly from owners.",
+  what: "We make sure somebody follows up on every open deal and every seller you promised to call back.",
   cta: "Book the 5-Deal Test",
   fine: "Free 30-minute call. You don’t need to know anything about AI.",
+};
+
+/* The two notes on the opening picture. Both lines are from the table below. */
+export const split = {
+  before: ["Today", "A seller says “call me in the spring” and nobody does."],
+  after: ["With us", "The callback has a date and a person."],
 };
 
 export const change = {

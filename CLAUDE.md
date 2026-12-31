@@ -28,3 +28,9 @@ Do not deploy to the production domain without Hamza's approval. `.env.local` se
 - `Leads.tsx` is the before and after in the opening, on sample data. Keep the sample label. It is the page's only movement.
 - Photos in `public/photos` are free Unsplash photos of strangers. Never present them as clients or staff. Sources on images.unsplash.com: visit = photo-1793586938427-e8e37441c962, phone = photo-1790596685124-0aa23fef5036, porch = photo-1731341711732-f5a9a79856cb.
 - `/book` is the short page for ads: form, then calendar.
+
+## Opening screen (branch clarityops-ink-house)
+
+- `/` holds only the opening until Hamza approves it: `src/app/page.tsx`, `src/app/opening.css`, `src/components/house/House.tsx`. The form, questions and sections from `clarityops-photo-home` are still in `src/` for the page that follows.
+- One photo, twice: left of the line it is an ink drawing, right of it the photo. Both come from images.unsplash.com photo-1763326922008-c1fd0766e156 (free Unsplash license). No AI image tools.
+- To redraw: save the full-size photo as `full-1763326922008.jpg` in an empty folder, run `scripts/house/matte.py` there, then `scripts/house/pen.py <repo>/public/house`. Needs opencv-python-headless, scipy, numba and pillow.
