@@ -35,7 +35,7 @@ export function buildSchema({ description, faqs = [] }: { description: string; f
         "@id": id("studio"),
         name: "ClarityOps",
         url: site,
-        image: `${site}/opengraph-image`,
+        image: `${site}/opengraph-image.png`,
         description,
         parentOrganization: { "@id": id("organization") },
         founder: { "@id": id("hamza-marzak") },
