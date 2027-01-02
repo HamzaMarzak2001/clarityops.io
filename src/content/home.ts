@@ -1,7 +1,7 @@
 /* Every word on the home page except the form (Contact.tsx) and the questions (Faq.tsx).
    Source: the client version of the offer in Notion, 31 December 2026. Change the offer here. */
 
-/* The price is not on the page. To show it, fill this in, for example "$2,000 to set up, then $500 a month." */
+/* The price is not on the page. To show it, fill this in, for example "$3,000 to set up, and only $500 to start. Then $500 a month." */
 export const price = "";
 
 export const hero = {
